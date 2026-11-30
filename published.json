@@ -180,5 +180,12 @@
     "kind": "post2",
     "post_id": "urn:li:share:7532729888517246976",
     "source": "scheduled"
+  },
+  "2026-12-01#post2": {
+    "analysis_date": "2026-12-01",
+    "at": "2026-11-30T08:59:25.434284Z",
+    "kind": "post2",
+    "post_id": "urn:li:share:7533092309727404032",
+    "source": "scheduled"
   }
 }
