@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T01:58:28+03:00",
+ "updated": "2026-12-01T07:07:19+03:00",
  "window": "12:30–12:59",
  "days": [
   {
@@ -777,32 +777,44 @@
     {
      "id": "demand_peak",
      "en": "Demand peaks between 16:00 and 18:00",
-     "tr": "Tüketim zirvesi 16:00 ile 18:00 arasında"
+     "tr": "Tüketim zirvesi 16:00 ile 18:00 arasında",
+     "held": true,
+     "actual": "17:00"
     },
     {
      "id": "cons_dir",
      "en": "Daily consumption is higher than today",
-     "tr": "Günlük tüketim bugünden yüksek"
+     "tr": "Günlük tüketim bugünden yüksek",
+     "held": true,
+     "actual": "+16.8%"
     },
     {
      "id": "wind_dir",
      "en": "Wind generates more than today",
-     "tr": "Rüzgâr bugünden fazla üretir"
+     "tr": "Rüzgâr bugünden fazla üretir",
+     "held": true,
+     "actual": "+15.6%"
     },
     {
      "id": "wind_peak",
      "en": "The windiest hour falls in 18:00–20:59",
-     "tr": "En rüzgârlı saat 18:00–20:59 içinde"
+     "tr": "En rüzgârlı saat 18:00–20:59 içinde",
+     "held": true,
+     "actual": "18:00"
     },
     {
      "id": "wind_band",
      "en": "Daily wind lands within ±15% of 225,224 MWh",
-     "tr": "Günlük rüzgâr 225.224 MWh'nin ±%15 içinde kalır"
+     "tr": "Günlük rüzgâr 225.224 MWh'nin ±%15 içinde kalır",
+     "held": true,
+     "actual": "237,694 MWh"
     },
     {
      "id": "net_low",
      "en": "Consumption minus wind is lowest in 03:00–05:59",
-     "tr": "Tüketim eksi rüzgâr en düşük 03:00–05:59 içinde"
+     "tr": "Tüketim eksi rüzgâr en düşük 03:00–05:59 içinde",
+     "held": true,
+     "actual": "04:00"
     }
    ]
   },
