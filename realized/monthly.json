@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-04",
+ "updated": "2026-12-02",
  "unit": "USD/MWh",
  "source": "EPİAŞ PTF aylık ortalaması (engine/history/monthly_ptf.json)",
  "units": {
@@ -497,6 +497,16 @@
    "ptf_tl_mwh": 2925.47,
    "ptf_eur_mwh": 52.87,
    "complete": true
+  },
+  {
+   "month": "2026-11",
+   "ptf_usd_mwh": 56.8,
+   "complete": true
+  },
+  {
+   "month": "2026-12",
+   "ptf_usd_mwh": null,
+   "complete": false
   }
  ]
 }
