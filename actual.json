@@ -116,7 +116,7 @@
       "top_block": "16:00-20:59"
     },
     "2026-12-01": {
-      "checked_at": "2026-12-02T09:18:09Z",
+      "checked_at": "2026-12-03T09:18:41Z",
       "checks": [
         {
           "claim": "Price low lands in the low block",
@@ -182,6 +182,6 @@
     "claims_held": 204,
     "claims_total": 280,
     "days_checked": 84,
-    "updated": "2026-12-03T09:18:29Z"
+    "updated": "2026-12-03T09:18:41Z"
   }
 }
