@@ -1,17 +1,4 @@
 {
-  "2026-11-25": {
-    "low_block": null,
-    "peak_hour": 17,
-    "peak_mwh": 48886,
-    "published_at": "2026-11-24T08:19:18Z",
-    "range_mwh": 19501,
-    "top_block": [
-      13,
-      23
-    ],
-    "trough_hour": 4,
-    "trough_mwh": 29384
-  },
   "2026-11-26": {
     "low_block": null,
     "peak_hour": 17,
@@ -127,5 +114,18 @@
     ],
     "trough_hour": 4,
     "trough_mwh": 25728
+  },
+  "2026-12-04": {
+    "low_block": null,
+    "peak_hour": 17,
+    "peak_mwh": 44270,
+    "published_at": "2026-12-03T08:18:04Z",
+    "range_mwh": 17798,
+    "top_block": [
+      15,
+      22
+    ],
+    "trough_hour": 4,
+    "trough_mwh": 26472
   }
 }
