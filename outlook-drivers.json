@@ -1,0 +1,33 @@
+{
+ "source": "EPİAŞ Şeffaflık Platformu — lisanslı gerçek zamanlı üretim (rt-gen) ve aylık üretim karışımı",
+ "unit": "TWh",
+ "now": {
+  "from": "2025-11",
+  "to": "2026-10",
+  "dem": 323.87,
+  "ror": 22.08,
+  "dam": 75.85,
+  "wind": 42.97,
+  "sol": 8.26,
+  "tar": 16750,
+  "cap": 4042,
+  "fx": 45.31
+ },
+ "prev": {
+  "from": "2024-11",
+  "to": "2025-10",
+  "dem": 323.03,
+  "ror": 16.21,
+  "dam": 42.48,
+  "wind": 39.72,
+  "sol": 7.5,
+  "tar": 13750,
+  "cap": 3233,
+  "fx": 38.11
+ },
+ "notes": {
+  "dem": "Lisanslı üretim toplamı; lisanssız güneş dahil değil, talep vekili",
+  "sol": "Yalnız lisanslı güneş"
+ },
+ "source2": "BOTAŞ tarife duyuruları, EPDK azami fiyat kararları, kur EPİAŞ PTF TL/$ oranı (aylık basit ortalama)"
+}
