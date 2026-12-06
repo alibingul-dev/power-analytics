@@ -159,5 +159,12 @@
     "kind": "gb_post2",
     "post_id": "urn:li:share:7535243645604585472",
     "source": "scheduled"
+  },
+  "2026-12-07#post2": {
+    "analysis_date": "2026-12-07",
+    "at": "2026-12-06T08:58:54.679591Z",
+    "kind": "post2",
+    "post_id": "urn:li:share:7535266508525199360",
+    "source": "scheduled"
   }
 }
