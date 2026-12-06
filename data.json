@@ -1,63 +1,66 @@
 {
-  "date": "2026-12-06",
+  "date": "2026-12-07",
   "figures": [
     {
       "k": "Trough",
-      "n": "MWh at 10:00",
-      "v": "22,372"
+      "n": "MWh at 04:00",
+      "v": "21,681"
     },
     {
       "k": "Peak",
-      "n": "MWh at 18:00",
-      "v": "35,376"
+      "n": "MWh at 17:00",
+      "v": "45,323"
     },
     {
       "k": "Swing",
-      "n": "MWh, 20.7% below the 30-day median",
-      "v": "13,003"
+      "n": "MWh, 46.0% above the 30-day median",
+      "v": "23,642"
     },
     {
       "k": "Ramp",
-      "n": "MWh per hour, 10:00 to 18:00",
-      "v": "1,626"
+      "n": "MWh per hour, 04:00 to 17:00",
+      "v": "1,819"
     }
   ],
-  "loadPlanPeakHour": 18,
-  "loadPlanPeakMwh": 44892,
+  "loadPlanPeakHour": 17,
+  "loadPlanPeakMwh": 54556,
   "lowBlock": [
-    2,
-    14
+    1,
+    6
   ],
   "netLoad": [
-    29585,
-    27358,
-    25457,
-    24286,
-    23658,
-    23422,
-    23565,
-    23542,
-    23316,
-    22798,
-    22372,
-    22426,
-    22495,
-    23751,
-    25792,
-    28153,
-    31133,
-    34114,
-    35376,
-    35076,
-    34444,
-    33028,
-    31229,
-    29168
+    26405,
+    24474,
+    23036,
+    22076,
+    21681,
+    22434,
+    24088,
+    27797,
+    34715,
+    36980,
+    36691,
+    36253,
+    35146,
+    36299,
+    38553,
+    40529,
+    43573,
+    45323,
+    44212,
+    42751,
+    41466,
+    39879,
+    37950,
+    35096
   ],
-  "note": "bottom band 02:00-14:59; wind forecast 209,173 MWh. Swing ranks 30 of 30 in the lookback.",
+  "note": "bottom band 01:00-06:59; top band 14:00-22:59; wind forecast 213,860 MWh. Swing ranks 1 of 30 in the lookback.",
   "source": "EPIAS Transparency Platform",
-  "topBlock": null,
-  "updated": "2026-12-05T08:17:16Z",
-  "windPeakHour": 22,
-  "windTroughHour": 11
+  "topBlock": [
+    14,
+    22
+  ],
+  "updated": "2026-12-06T08:17:16Z",
+  "windPeakHour": 4,
+  "windTroughHour": 23
 }
