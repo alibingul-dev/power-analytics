@@ -1,0 +1,38 @@
+name: TCMB rates
+
+# Ali, 28 Nov 2026 (voice meeting): TR view shows "≈ X TL" next to every USD/EUR amount.
+# One small file a day; public repo, so GitHub Actions minutes cost nothing.
+on:
+  schedule:
+    - cron: '50 12 * * 1-5'   # 15:50 Istanbul, after TCMB's ~15:30 bulletin
+    - cron: '20 14 * * 1-5'   # 17:20 Istanbul retry if the bulletin was late
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rates
+  cancel-in-progress: false
+
+jobs:
+  rates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts
+            rates.json
+          sparse-checkout-cone-mode: false
+      - run: python3 scripts/rates.py
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git add rates.json
+          git diff --cached --quiet && exit 0
+          git commit -m "rates: TCMB $(python3 -c 'import json;print(json.load(open("rates.json"))["date"])')"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          exit 1
