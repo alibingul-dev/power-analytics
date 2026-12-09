@@ -1,7 +1,7 @@
 """Daily FX for the TR site view: TCMB indicative selling rates -> rates.json.
 TCMB publishes today.xml around 15:30 Istanbul on business days. No key, no cost.
 Writes only when the bulletin date changes, so weekends leave Friday's rate in place
-(the page then shows it as stale after 26 h)."""
+(the page counts only weekday hours, so Friday's rate stays valid until Monday's bulletin)."""
 import json, sys, urllib.request, xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 

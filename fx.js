@@ -10,7 +10,17 @@
 
   function tr() { return document.documentElement.lang === "tr"; }
   function n(v, d) { return v.toLocaleString("tr-TR", { minimumFractionDigits: d, maximumFractionDigits: d }); }
-  function ageH() { return (Date.now() - new Date(R.published).getTime()) / 36e5; }
+  /* Hafta sonu sayılmaz: Cuma kuru Pazartesi bülteni gelene kadar geçerli (Ali, 9 Ara 2026).
+     Yaş = yayından bu yana geçen saatler, İstanbul saatiyle Cumartesi ve Pazar saatleri hariç. */
+  function ageH() {
+    var t = new Date(R.published).getTime(), now = Date.now(), h = 0;
+    if (!isFinite(t)) return Infinity;
+    for (; t < now && h < 1000; t += 36e5) {
+      var d = new Date(t + 3 * 36e5).getUTCDay();          // İstanbul = UTC+3
+      if (d !== 0 && d !== 6) h += Math.min(1, (now - t) / 36e5);
+    }
+    return h;
+  }
   function stale() { return !(ageH() <= STALE_H); }
   function trDate(s) { var p = s.split("-"); return p[2] + "." + p[1] + "." + p[0]; }
 
