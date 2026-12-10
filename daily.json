@@ -1,103 +1,103 @@
 {
-  "constraint_mwh": "55,448",
+  "constraint_mwh": "43,191",
   "d1": {
-    "avg": 26.4,
-    "date": "2026-12-07",
-    "min": 600.3,
-    "spread": -50.6,
-    "wind": -49.9
+    "avg": -5.7,
+    "date": "2026-12-08",
+    "min": -2.1,
+    "spread": 2.5,
+    "wind": -21.2
   },
   "d8": {
-    "avg": 11.3,
-    "date": "2026-12-01",
-    "min": 28.8,
-    "spread": -6.7,
-    "wind": -52.7
+    "avg": 3.4,
+    "date": "2026-12-02",
+    "min": 31.1,
+    "spread": -14.9,
+    "wind": -60.7
   },
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "figures": [
     {
       "k": "Daily average",
       "n": "TL/MWh",
-      "v": "3,420"
+      "v": "3,225"
     },
     {
       "k": "Floor",
       "n": "TL/MWh at 04:00",
-      "v": "2,451"
+      "v": "2,400"
     },
     {
       "k": "Ceiling",
-      "n": "TL/MWh at 16:00",
+      "n": "TL/MWh at 17:00",
       "v": "4,500"
     },
     {
       "k": "Balancing cost",
       "n": "TL net",
-      "v": "13.2M"
+      "v": "31.4M"
     }
   ],
-  "fossil_pct": 48.7,
+  "fossil_pct": 48.6,
   "mix": [
     {
       "c": "b1",
       "k": "Hydro",
-      "v": 31.4
+      "v": 33.2
     },
     {
       "c": "b3",
       "k": "Solar",
-      "v": 6.0
+      "v": 6.3
     },
     {
       "c": "b2",
       "k": "Wind",
-      "v": 9.2
+      "v": 7.3
     },
     {
       "c": "b4",
       "k": "Natural gas",
-      "v": 20.1
+      "v": 20.2
     },
     {
       "c": "muted",
       "k": "Other fossil",
-      "v": 28.6
+      "v": 28.4
     }
   ],
-  "peak_demand_hour": 17,
-  "peak_demand_mwh": "55,492",
-  "renewable_pct": 51.3,
-  "solar_licensed_pct": 1.1,
+  "peak_demand_hour": 10,
+  "peak_demand_mwh": "55,074",
+  "renewable_pct": 51.4,
+  "solar_licensed_pct": 1.5,
   "solar_rooftop_pct": 4.8,
   "source": "EPIAS Transparency Platform",
-  "updated": "2026-12-09T09:17:37Z",
+  "updated": "2026-12-10T09:18:11Z",
   "worst_hours": [
     {
-      "cost": 3065,
-      "dir": "up",
-      "hour": "12:00",
-      "mcp": 2570,
-      "mwh": 5617,
-      "smp": 4000
-    },
-    {
-      "cost": 2578,
+      "cost": 5387,
       "dir": "up",
       "hour": "10:00",
-      "mcp": 3300,
-      "mwh": 5732,
-      "smp": 4398
+      "mcp": 2991,
+      "mwh": 3607,
+      "smp": 4497
     },
     {
-      "cost": 1835,
+      "cost": 3441,
+      "dir": "up",
+      "hour": "09:00",
+      "mcp": 3450,
+      "mwh": 3340,
+      "smp": 4499
+    },
+    {
+      "cost": 3228,
       "dir": "up",
       "hour": "11:00",
-      "mcp": 3301,
-      "mwh": 5682,
-      "smp": 4100
+      "mcp": 3200,
+      "mwh": 5301,
+      "smp": 4333
     }
   ],
-  "yal_mwh": "60,444",
-  "yat_mwh": "39,428"
+  "yal_mwh": "52,628",
+  "yat_mwh": "20,601"
 }
