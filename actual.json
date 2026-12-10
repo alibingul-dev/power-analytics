@@ -126,7 +126,7 @@
       "top_block": "14:00-22:59"
     },
     "2026-12-08": {
-      "checked_at": "2026-12-09T09:18:26Z",
+      "checked_at": "2026-12-10T09:18:44Z",
       "checks": [
         {
           "claim": "Price high lands in the top block",
@@ -172,6 +172,6 @@
     "claims_held": 220,
     "claims_total": 298,
     "days_checked": 91,
-    "updated": "2026-12-10T09:18:19Z"
+    "updated": "2026-12-10T09:18:44Z"
   }
 }
