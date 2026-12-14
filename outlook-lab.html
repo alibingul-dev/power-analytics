@@ -20,7 +20,7 @@ h2{font-family:var(--display);font-size:15px;margin:0 0 10px;font-weight:600;let
 @media (max-width:980px){.wrap{grid-template-columns:1fr}}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
 .rail{display:flex;flex-direction:column;gap:16px}
-.row{display:grid;grid-template-columns:1fr 92px;gap:8px;align-items:center;margin-bottom:8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:8px;align-items:center;margin-bottom:8px}
 .row label{font-size:13.5px;color:var(--fg)}
 .row small{display:block;color:var(--muted);font-size:11.5px}
 .row label[data-tip]{position:relative;cursor:help;text-decoration:underline dotted var(--muted);text-underline-offset:3px}
@@ -78,7 +78,7 @@ tr.qtr td{font-weight:500;background:rgba(255,255,255,.04)}tr.year td{background
 .lang{display:none}
 @media (max-width:600px){ /* phone (Ali, 13 Nov 2026: "telefonda okumak zor") */
  body{padding:16px 12px 48px;font-size:14px}h1{font-size:24px}.sub{font-size:13px}
- .panel{padding:12px}.row{grid-template-columns:1fr 124px}
+ .panel{padding:12px}.row{grid-template-columns:minmax(0,1fr) 150px}
  .kpis{grid-template-columns:1fr 1fr;gap:8px}.kpi{padding:8px 10px}.kpi .v{font-size:18px}.kpi .l{font-size:11px}
  .tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}.tabs button,.tabs select{flex:0 0 auto}
  table{font-size:12px}th,td{padding:6px 7px;white-space:nowrap}
@@ -96,7 +96,7 @@ td.yes{color:var(--bad);font-weight:600}td.no{color:var(--good)}
 </head>
 <body>
 <div class="top">
-  <div><h1>Forecast vs actual</h1><div class="sub" id="subtitle"></div></div>
+  <div><h1>Forecast vs actual</h1><div class="sub" id="subtitle"></div><div class="sub" id="pv"></div></div>
   <div class="lang"><button id="langTR" aria-pressed="true">TR</button><button id="langEN">EN</button></div>
 </div>
 <div class="wrap">
@@ -395,7 +395,7 @@ function render(R0){ const R=toUnit(R0); const t=I[L]; const first=R[0]; const R
   if(tab!=='D'&&tab!=='H') drawShape(null,null); if(tab!=='X') drawSens(false);
   $('table').innerHTML=html; $('table').parentElement.classList.toggle('tall',tab==='H'); const ms=$('mSel'); ms.style.display=(tab==='D'||tab==='H')?'':'none'; if(ms.dataset.k!==P.cut+L){ const v=ms.value; ms.innerHTML=R.map((x,i)=>`<option value="${i}">${lab(x.y,x.m)}</option>`).join(''); ms.value=(v&&+v<R.length)?v:'0'; ms.dataset.k=P.cut+L; } }
 function applyLang(){ if(!P) return; const t=I[L]; document.querySelectorAll('[data-i]').forEach(el=>{ const k=el.dataset.i; if(t[k]!=null){ if(el.tagName==='LABEL'&&el.querySelector('small')){ el.childNodes[0].textContent=t[k]+' '; if(t.tips[k]){ el.dataset.tip=t.tips[k]; el.tabIndex=0; } if(t.subs[k]) el.querySelector('small').textContent=t.subs[k]; } else el.textContent=t[k]; } });
-  const ce=new Date(Date.UTC(+P.cut.slice(0,4),+P.cut.slice(5,7),0)); $('subtitle').textContent=t.sub.replace('{end}',ce.toLocaleDateString(L==='tr'?'tr-TR':'en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})); $('disc').textContent=t.disc; document.querySelector('h1').textContent=L==='tr'?'Tahmin ve Gerçekleşen':'Forecast vs actual'; $('ver').textContent=t.ver.replace('{e}',P.engine_version).replace(/\{c\}/g,P.data_cutoff).replace('{t}',P.tariff_series_version); $('langTR').setAttribute('aria-pressed',L==='tr'); $('langEN').setAttribute('aria-pressed',L==='en');
+  const ce=new Date(Date.UTC(+P.cut.slice(0,4),+P.cut.slice(5,7),0)); $('subtitle').textContent=t.sub.replace('{end}',ce.toLocaleDateString(L==='tr'?'tr-TR':'en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})); $('disc').textContent=t.disc; document.querySelector('h1').textContent=L==='tr'?'Tahmin ve Gerçekleşen':'Forecast vs actual'; $('ver').textContent=t.ver.replace('{e}',P.engine_version).replace(/\{c\}/g,P.data_cutoff).replace('{t}',P.tariff_series_version);$('pv').textContent='Sayfa v1.1 · '+(L==='tr'?'Motor ':'Engine ')+P.engine_version; $('langTR').setAttribute('aria-pressed',L==='tr'); $('langEN').setAttribute('aria-pressed',L==='en');
   document.querySelectorAll('#newsList label span.t').forEach((s,k)=>{ s.textContent=L==='tr'?NEWS[k].tr:NEWS_EN[NEWS[k].id]; }); }
 let NOTES=null; try{fetch('scorecard-notes.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{NOTES=j; if(tab==='S') run();}).catch(()=>{});}catch(e){}
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
