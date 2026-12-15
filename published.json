@@ -1,30 +1,9 @@
 {
-  "2026-12-06#gb_post1": {
-    "analysis_date": "2026-12-06",
-    "at": "2026-12-07T11:13:34.543876Z",
-    "kind": "gb_post1",
-    "post_id": "urn:li:share:7535662784206934016",
-    "source": "scheduled"
-  },
-  "2026-12-06#post1": {
-    "analysis_date": "2026-12-06",
-    "at": "2026-12-07T12:16:31.642407Z",
-    "kind": "post1",
-    "post_id": "urn:li:share:7535678627233980416",
-    "source": "scheduled"
-  },
   "2026-12-07#gb_post1": {
     "analysis_date": "2026-12-07",
     "at": "2026-12-08T11:12:49.669767Z",
     "kind": "gb_post1",
     "post_id": "urn:li:share:7536024984637349889",
-    "source": "scheduled"
-  },
-  "2026-12-07#news": {
-    "analysis_date": "2026-12-07",
-    "at": "2026-12-07T06:26:05.179796Z",
-    "kind": "news",
-    "post_id": "urn:li:share:7535590435256393728",
     "source": "scheduled"
   },
   "2026-12-07#post1": {
@@ -41,25 +20,11 @@
     "post_id": "urn:li:share:7536387436021575681",
     "source": "scheduled"
   },
-  "2026-12-08#gb_post2": {
-    "analysis_date": "2026-12-08",
-    "at": "2026-12-07T07:28:21.331125Z",
-    "kind": "gb_post2",
-    "post_id": "urn:li:share:7535606106765746176",
-    "source": "scheduled"
-  },
   "2026-12-08#post1": {
     "analysis_date": "2026-12-08",
     "at": "2026-12-09T12:16:05.018933Z",
     "kind": "post1",
     "post_id": "urn:li:share:7536403291090415617",
-    "source": "scheduled"
-  },
-  "2026-12-08#post2": {
-    "analysis_date": "2026-12-08",
-    "at": "2026-12-07T08:58:56.958305Z",
-    "kind": "post2",
-    "post_id": "urn:li:share:7535628904489984000",
     "source": "scheduled"
   },
   "2026-12-09#gb_post1": {
@@ -249,6 +214,13 @@
     "at": "2026-12-14T07:28:12.746940Z",
     "kind": "gb_post2",
     "post_id": "urn:li:share:7538142785783328768",
+    "source": "scheduled"
+  },
+  "2026-12-15#news": {
+    "analysis_date": "2026-12-15",
+    "at": "2026-12-15T06:26:00.138940Z",
+    "kind": "news",
+    "post_id": "urn:li:share:7538489518237040640",
     "source": "scheduled"
   },
   "2026-12-15#post2": {
