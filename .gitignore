@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+# pa-media (15 Dec 2026): clip files are served from alibingul-dev/pa-media; only media/index.json is kept here
+media/*.mp4
+media/*.jpg

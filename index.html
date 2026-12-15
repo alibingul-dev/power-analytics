@@ -1,7 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>if(/EnergyAnalyticsAndroid/.test(navigator.userAgent))document.documentElement.classList.add("in-app")</script>
+<script>
+/* pa-media (15 Dec 2026): clip mp4/jpg served from alibingul-dev.github.io/pa-media; media/index.json stays here */
+function PM(p){return typeof p==="string"?p.replace(/^(?:\/power-analytics\/)?media\/([^\/?#]+\.(?:mp4|jpg))$/,"/pa-media/media/$1"):p}
+if(/EnergyAnalyticsAndroid/.test(navigator.userAgent))document.documentElement.classList.add("in-app")</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ali Bingül — Power Market Analytics</title>
@@ -1416,7 +1419,7 @@ function newsBook(){
 function postBody(e){
   let h="";
   if(e.data){if(e.kind==="gb_post1")h+=nativeGB1(e.data);else if(e.kind==="gb_post2")h+=nativeGB2(e.data);else if(e.kind==="news")h+=nativeNews(e.data)}
-  if(e.media)h+=panel("The clip","The animation that went out with the post. It plays on its own; tap for controls.",`<div class="clip"><video data-auto controls muted loop playsinline preload="none" poster="${esc(e.media.poster)}" src="${esc(e.media.src)}"></video></div>`);
+  if(e.media)h+=panel("The clip","The animation that went out with the post. It plays on its own; tap for controls.",`<div class="clip"><video data-auto controls muted loop playsinline preload="none" poster="${esc(PM(e.media.poster))}" src="${esc(PM(e.media.src))}"></video></div>`);
   const url=e.post_id?"https://www.linkedin.com/feed/update/"+e.post_id:null;
   h+=panel("The post",url?`As published on LinkedIn. <a class="post" href="${url}" target="_blank" rel="noopener">Open on LinkedIn ↗</a>`:(e.channel==="site"?"Published on this site.":""),e.text?`<p class="posttext">${esc(e.text)}</p>`:`<p class="note" style="margin:0">The text of this post is not on file.</p>`);
   return h;
@@ -1537,7 +1540,7 @@ function renderTRPage(vid,kind){
   gate.innerHTML=TRP?(late?`<p class="pday" style="margin:0 0 10px">${window.paLang&&paLang.get()==="tr"?"Bugünün haber postu henüz çıkmadı; son yayın gösteriliyor.":"Today's news post is not out yet; showing the latest one."}</p>`:""):meta;
   let h="",hc="";
   const LG=!!(TRP&&window.paLang&&paLang.get()==="tr"),med=(LG&&e.media_tr)||e.media;
-  if(med)hc=panel(TRP?"":"The clip",TRP?"":"The animation that went out with the post. It plays on its own; tap for controls.",`<div class="clip"><video data-auto controls muted loop playsinline preload="none" poster="${esc(med.poster)}" src="${esc(med.src)}"></video></div>`);
+  if(med)hc=panel(TRP?"":"The clip",TRP?"":"The animation that went out with the post. It plays on its own; tap for controls.",`<div class="clip"><video data-auto controls muted loop playsinline preload="none" poster="${esc(PM(med.poster))}" src="${esc(PM(med.src))}"></video></div>`);
   const url=e.post_id?"https://www.linkedin.com/feed/update/"+e.post_id:null;
   let ptext=(LG&&e.text_tr)||e.text||"";
   if(TRP){
@@ -1672,7 +1675,7 @@ function arcFrame(e,TRL){
   if(mi>=0){let end=t.indexOf("\n\n",t.indexOf("\n",mi+1));if(end<0)end=t.length;method=t.slice(mi,end).replace(/^\n?(METHOD|YÖNTEM|SOURCES|KAYNAKLAR)\s*\n/,"").split("\n").filter(l=>!/^\s*🕐/.test(l)).join("\n").trim();t=(t.slice(0,mi)+t.slice(end)).replace(/\n{3,}/g,"\n\n").trim()}
   else{const si=t.search(/(^|\n)(Source|Kaynak):/);if(si>=0){let end=t.indexOf("\n\n",si+1);if(end<0)end=t.length;method=t.slice(si,end).trim();t=(t.slice(0,si)+t.slice(end)).replace(/\n{3,}/g,"\n\n").trim()}}
   if(e.kind==="news"){const ps=(e.text||"").split(/\n\s*\n/).map(x=>x.trim()).filter(x=>x&&!x.startsWith("#"));hook="";t=(TRL?ps[1]:ps[0])||ps[0]||""}
-  const vid=med?`<div class="panel arc-l"><video controls muted loop playsinline preload="none" poster="${esc(med.poster)}" src="${esc(med.src)}"></video></div>`:"";
+  const vid=med?`<div class="panel arc-l"><video controls muted loop playsinline preload="none" poster="${esc(PM(med.poster))}" src="${esc(PM(med.src))}"></video></div>`:"";
   const txt=`<div class="panel arc-r">${t?`<p class="posttext">${esc(t)}</p>`:`<p class="note" style="margin:0">${TRL?"Bu yayının metni kayıtlı değil.":"The text of this post is not on file."}</p>`}</div>`;
   return (hook?`<p class="note-p arc-hook">${esc(hook)}</p>`:"")+`<div class="arc-grid${med?"":" one"}">${vid}${txt}</div>`+(method?`<div class="panel"><p class="posttext" style="margin:0">${esc(method)}</p></div>`:"");
 }
@@ -1985,16 +1988,16 @@ $("k-csv").addEventListener("click",e=>{
   function pick(k,d){
     kind=k;const list=M[k]||[];day=d||(list.length?list[list.length-1].date:null);
     document.querySelectorAll("#k-vtabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.k===k?"true":"false"));
-    $("k-vdates").innerHTML=list.slice(-8).reverse().map(i=>`<button data-d="${i.date}" class="${i.date===day?"on":""}" aria-label="${fmtDate(i.date)}"><img src="${i.poster}" alt="" loading="lazy"><span>${sd(i.date)}</span></button>`).join("");
+    $("k-vdates").innerHTML=list.slice(-8).reverse().map(i=>`<button data-d="${i.date}" class="${i.date===day?"on":""}" aria-label="${fmtDate(i.date)}"><img src="${PM(i.poster)}" alt="" loading="lazy"><span>${sd(i.date)}</span></button>`).join("");
     const it=list.find(i=>i.date===day),v=$("k-video");
     if(!it){v.removeAttribute("src");setT("k-vnote","No animation published yet.");return}
-    v.poster=it.poster;v.src=it.src;v.load();
+    v.poster=PM(it.poster);v.src=PM(it.src);v.load();
     const p=v.play();if(p&&p.catch)p.catch(()=>{});
     setT("k-vkind",it.label);setT("k-vdate",fmtDate(it.date));
     setT("k-vnote",(KIND_NOTE[k]||"")+(it.duration_s?" "+Math.round(it.duration_s)+" s loop.":""));
     $("k-vcheck").innerHTML=checkCard(k,it.date);
     const pub=PUB[it.date+"#"+POSTKIND[k]],id=pub&&(pub.post_id||"").replace("urn:li:share:","");
-    $("k-vlinks").innerHTML=(id?`<a class="btn" href="https://www.linkedin.com/feed/update/urn:li:share:${id}" target="_blank" rel="noopener">Read the LinkedIn post ↗</a>`:"")+`<a class="btn" href="${it.src}" download>Download MP4</a>`;
+    $("k-vlinks").innerHTML=(id?`<a class="btn" href="https://www.linkedin.com/feed/update/urn:li:share:${id}" target="_blank" rel="noopener">Read the LinkedIn post ↗</a>`:"")+`<a class="btn" href="${PM(it.src)}" download>Download MP4</a>`;
   }
   proJSON("published","published.json").then(j=>{PUB=j||{};if(kind)pick(kind,day)}).catch(()=>{});
   window._vRepick=()=>{if(kind)pick(kind,day)};
