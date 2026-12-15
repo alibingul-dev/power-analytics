@@ -1,133 +1,13 @@
 {
- "updated": "2026-12-15T06:28:03Z",
+ "updated": "2026-12-15T15:32:36Z",
  "items": [
   {
    "kind": "gb",
    "label": "GB seven-day scorecard",
-   "date": "2026-10-08",
-   "src": "media/gb-2026-10-08.mp4",
-   "poster": "media/gb-2026-10-08.jpg",
-   "duration_s": 43.7
-  },
-  {
-   "kind": "gb",
-   "label": "GB seven-day scorecard",
-   "date": "2026-10-09",
-   "src": "media/gb-2026-10-09.mp4",
-   "poster": "media/gb-2026-10-09.jpg",
-   "duration_s": 43.7
-  },
-  {
-   "kind": "gb",
-   "label": "GB seven-day scorecard",
-   "date": "2026-10-10",
-   "src": "media/gb-2026-10-10.mp4",
-   "poster": "media/gb-2026-10-10.jpg",
-   "duration_s": 43.7
-  },
-  {
-   "kind": "gb",
-   "label": "GB seven-day scorecard",
-   "date": "2026-10-11",
-   "src": "media/gb-2026-10-11.mp4",
-   "poster": "media/gb-2026-10-11.jpg",
-   "duration_s": 43.7
-  },
-  {
-   "kind": "gb",
-   "label": "GB seven-day scorecard",
-   "date": "2026-10-12",
-   "src": "media/gb-2026-10-12.mp4",
-   "poster": "media/gb-2026-10-12.jpg",
-   "duration_s": 43.7
-  },
-  {
-   "kind": "gb",
-   "label": "GB seven-day scorecard",
-   "date": "2026-10-13",
-   "src": "media/gb-2026-10-13.mp4",
-   "poster": "media/gb-2026-10-13.jpg",
-   "duration_s": 43.7
-  },
-  {
-   "kind": "gb",
-   "label": "GB seven-day scorecard",
-   "date": "2026-10-14",
-   "src": "media/gb-2026-10-14.mp4",
-   "poster": "media/gb-2026-10-14.jpg",
-   "duration_s": 43.7
-  },
-  {
-   "kind": "gb",
-   "label": "GB seven-day scorecard",
-   "date": "2026-10-16",
-   "src": "media/gb-2026-10-16.mp4",
-   "poster": "media/gb-2026-10-16.jpg",
-   "duration_s": 43.7
-  },
-  {
-   "kind": "gb",
-   "label": "GB seven-day scorecard",
-   "date": "2026-10-17",
-   "src": "media/gb-2026-10-17.mp4",
-   "poster": "media/gb-2026-10-17.jpg",
-   "duration_s": 43.7
-  },
-  {
-   "kind": "gb",
-   "label": "GB seven-day scorecard",
-   "date": "2026-10-20",
-   "src": "media/gb-2026-10-20.mp4",
-   "poster": "media/gb-2026-10-20.jpg",
-   "duration_s": 43.7
-  },
-  {
-   "kind": "gb",
-   "label": "GB seven-day scorecard",
-   "date": "2026-10-21",
-   "src": "media/gb-2026-10-21.mp4",
-   "poster": "media/gb-2026-10-21.jpg",
-   "duration_s": 43.7
-  },
-  {
-   "kind": "gb",
-   "label": "GB seven-day scorecard",
-   "date": "2026-10-24",
-   "src": "media/gb-2026-10-24.mp4",
-   "poster": "media/gb-2026-10-24.jpg",
-   "duration_s": 43.7
-  },
-  {
-   "kind": "gb",
-   "label": "GB seven-day scorecard",
-   "date": "2026-10-26",
-   "src": "media/gb-2026-10-26.mp4",
-   "poster": "media/gb-2026-10-26.jpg",
-   "duration_s": 43.7
-  },
-  {
-   "kind": "gb",
-   "label": "GB seven-day scorecard",
-   "date": "2026-10-27",
-   "src": "media/gb-2026-10-27.mp4",
-   "poster": "media/gb-2026-10-27.jpg",
-   "duration_s": 43.7
-  },
-  {
-   "kind": "gb",
-   "label": "GB seven-day scorecard",
-   "date": "2026-10-28",
-   "src": "media/gb-2026-10-28.mp4",
-   "poster": "media/gb-2026-10-28.jpg",
-   "duration_s": 43.7
-  },
-  {
-   "kind": "gb",
-   "label": "GB seven-day scorecard",
-   "date": "2026-10-29",
-   "src": "media/gb-2026-10-29.mp4",
-   "poster": "media/gb-2026-10-29.jpg",
-   "duration_s": 43.7
+   "date": "2026-12-14",
+   "src": "media/gb-2026-12-14.mp4",
+   "poster": "media/gb-2026-12-14.jpg",
+   "duration_s": 36.6
   },
   {
    "kind": "news",
