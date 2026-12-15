@@ -4,6 +4,11 @@
 <script>
 /* pa-media (15 Dec 2026): clip mp4/jpg served from alibingul-dev.github.io/pa-media; media/index.json stays here */
 function PM(p){return typeof p==="string"?p.replace(/^(?:\/power-analytics\/)?media\/([^\/?#]+\.(?:mp4|jpg))$/,"/pa-media/media/$1"):p}
+/* any renderer (incl. Pro/Ultra bundles) that writes media/X.mp4|jpg straight into the DOM gets rewritten here */
+(function(){var R=/^(?:\.\/|\/power-analytics\/|https:\/\/alibingul-dev\.github\.io\/power-analytics\/)?media\/([^\/?#]+\.(?:mp4|jpg))$/;
+function fx(el){["src","poster","href"].forEach(function(at){var v=el.getAttribute&&el.getAttribute(at);if(v&&R.test(v))el.setAttribute(at,v.replace(R,"/pa-media/media/$1"))})}
+function sc(n){if(n.nodeType!==1)return;if(/^(VIDEO|IMG|SOURCE|A)$/.test(n.tagName))fx(n);if(n.querySelectorAll)n.querySelectorAll("video,img,source,a[download]").forEach(fx)}
+new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==="attributes")fx(m.target);else m.addedNodes.forEach(sc)})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["src","poster","href"]});})();
 if(/EnergyAnalyticsAndroid/.test(navigator.userAgent))document.documentElement.classList.add("in-app")</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
