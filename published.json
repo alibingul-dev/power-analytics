@@ -1,18 +1,4 @@
 {
-  "2026-12-07#gb_post1": {
-    "analysis_date": "2026-12-07",
-    "at": "2026-12-08T11:12:49.669767Z",
-    "kind": "gb_post1",
-    "post_id": "urn:li:share:7536024984637349889",
-    "source": "scheduled"
-  },
-  "2026-12-07#post1": {
-    "analysis_date": "2026-12-07",
-    "at": "2026-12-08T12:15:55.407786Z",
-    "kind": "post1",
-    "post_id": "urn:li:share:7536040862741504000",
-    "source": "scheduled"
-  },
   "2026-12-08#gb_post1": {
     "analysis_date": "2026-12-08",
     "at": "2026-12-09T11:13:04.993202Z",
@@ -34,13 +20,6 @@
     "post_id": "urn:li:share:7536750096399532032",
     "source": "scheduled"
   },
-  "2026-12-09#gb_post2": {
-    "analysis_date": "2026-12-09",
-    "at": "2026-12-08T07:27:54.085244Z",
-    "kind": "gb_post2",
-    "post_id": "urn:li:share:7535968379892047872",
-    "source": "scheduled"
-  },
   "2026-12-09#news": {
     "analysis_date": "2026-12-09",
     "at": "2026-12-09T06:26:01.936923Z",
@@ -53,13 +32,6 @@
     "at": "2026-12-10T12:16:13.726455Z",
     "kind": "post1",
     "post_id": "urn:li:share:7536765715450589184",
-    "source": "scheduled"
-  },
-  "2026-12-09#post2": {
-    "analysis_date": "2026-12-09",
-    "at": "2026-12-08T08:58:59.293808Z",
-    "kind": "post2",
-    "post_id": "urn:li:share:7535991302916677632",
     "source": "scheduled"
   },
   "2026-12-10#gb_post1": {
@@ -249,6 +221,13 @@
     "at": "2026-12-15T07:27:59.790172Z",
     "kind": "gb_post2",
     "post_id": "urn:li:share:7538505118837702656",
+    "source": "scheduled"
+  },
+  "2026-12-16#news": {
+    "analysis_date": "2026-12-16",
+    "at": "2026-12-16T06:26:04.288245Z",
+    "kind": "news",
+    "post_id": "urn:li:share:7538851923651846144",
     "source": "scheduled"
   },
   "2026-12-16#post2": {
