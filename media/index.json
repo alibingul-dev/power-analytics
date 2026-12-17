@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T09:22:34Z",
+ "updated": "2026-12-17T10:15:55Z",
  "items": [
   {
    "kind": "gb",
@@ -15,6 +15,14 @@
    "date": "2026-12-15",
    "src": "media/gb-2026-12-15.mp4",
    "poster": "media/gb-2026-12-15.jpg",
+   "duration_s": 36.6
+  },
+  {
+   "kind": "gb",
+   "label": "GB seven-day scorecard",
+   "date": "2026-12-16",
+   "src": "media/gb-2026-12-16.mp4",
+   "poster": "media/gb-2026-12-16.jpg",
    "duration_s": 36.6
   },
   {
