@@ -1,26 +1,5 @@
 {
   "days": {
-    "2026-12-09": {
-      "checked_at": "2026-12-11T09:17:46Z",
-      "checks": [
-        {
-          "claim": "Price high lands in the top block",
-          "detail": "17:00, 4,500 TL/MWh",
-          "held": true
-        },
-        {
-          "claim": "Most expensive four consecutive hours start in the top block",
-          "detail": "16:00-19:59, 4,444 TL/MWh average",
-          "held": true
-        }
-      ],
-      "date": "2026-12-09",
-      "held": 2,
-      "low_block": null,
-      "of": 2,
-      "spread_tl_mwh": 2010,
-      "top_block": "08:00-23:59"
-    },
     "2026-12-10": {
       "checked_at": "2026-12-12T09:19:42Z",
       "checks": [
@@ -156,12 +135,43 @@
       "of": 2,
       "spread_tl_mwh": 1446,
       "top_block": "15:00-20:59"
+    },
+    "2026-12-16": {
+      "checked_at": "2026-12-17T09:18:40Z",
+      "checks": [
+        {
+          "claim": "Price low lands in the low block",
+          "detail": "04:00, 714 TL/MWh",
+          "held": true
+        },
+        {
+          "claim": "Cheapest four consecutive hours start in the low block",
+          "detail": "03:00-06:59, 816 TL/MWh average",
+          "held": true
+        },
+        {
+          "claim": "Price high lands in the top block",
+          "detail": "17:00, 4,300 TL/MWh",
+          "held": true
+        },
+        {
+          "claim": "Most expensive four consecutive hours start in the top block",
+          "detail": "17:00-20:59, 3,937 TL/MWh average",
+          "held": true
+        }
+      ],
+      "date": "2026-12-16",
+      "held": 4,
+      "low_block": "02:00-05:59",
+      "of": 4,
+      "spread_tl_mwh": 3121,
+      "top_block": "15:00-22:59"
     }
   },
   "summary": {
-    "claims_held": 229,
-    "claims_total": 312,
-    "days_checked": 97,
-    "updated": "2026-12-16T09:18:09Z"
+    "claims_held": 233,
+    "claims_total": 316,
+    "days_checked": 98,
+    "updated": "2026-12-17T09:18:40Z"
   }
 }
