@@ -243,5 +243,12 @@
     "kind": "gb_post2",
     "post_id": "urn:li:share:7540317101119401984",
     "source": "scheduled"
+  },
+  "2026-12-21#post2": {
+    "analysis_date": "2026-12-21",
+    "at": "2026-12-20T08:59:13.622145Z",
+    "kind": "post2",
+    "post_id": "urn:li:share:7540340017517240320",
+    "source": "scheduled"
   }
 }
