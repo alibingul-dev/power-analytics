@@ -1,19 +1,38 @@
 {
-  "name": "Power Market Analytics — Ali Bingül",
+  "name": "Power Analytics",
   "short_name": "Power Analytics",
-  "description": "Daily net load analysis of the Turkish power market and GB wind imbalance, from open data.",
+  "description": "Daily, checkable readings of power markets from open data: tomorrow's outlook, yesterday's scorecard and energy news.",
   "id": "./",
   "start_url": "./?source=pwa",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#0E1520",
-  "theme_color": "#0E1520",
+  "background_color": "#070d19",
+  "theme_color": "#070d19",
   "lang": "en",
-  "categories": ["business", "finance", "news"],
+  "categories": [
+    "business",
+    "finance",
+    "news"
+  ],
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
