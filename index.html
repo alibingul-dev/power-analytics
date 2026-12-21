@@ -520,6 +520,7 @@ nav.tabs .tree{display:none}
                ["res", "tr", 10, 0, "Türkiye · wind imbalance scorecard", "Türkiye · RES dengesizlik karnesi"],
                ["gb_post2", "gb", 10, 30, "Great Britain · D+1 outlook", "Britanya · G+1 görünüm"],
                ["post2", "tr", 12, 0, "Türkiye · D+1 outlook", "Türkiye · G+1 görünüm"],
+               ["gb_news", "uk", 9, 45, "Great Britain · energy news (on days with news)", "Britanya · enerji haberleri (haber olan günlerde)"],   /* 09:45 Europe/London publisher */
                ["gb_post1", "gb", 14, 15, "Great Britain · D-1 scorecard", "Britanya · G-1 karne"],
                ["post1", "tr", 15, 15, "Türkiye · D-1 scorecard", "Türkiye · G-1 karne"]];
   function vSched() {
@@ -528,9 +529,10 @@ nav.tabs .tree{display:none}
     var h = '<div class="hm-sched"><div class="hm-kick">' + (tr ? "YAYIN TAKVİMİ" : "PUBLICATION CALENDAR") + '</div><div class="hm-ft">' + (tr ? "Bugün ne zaman ne gelir" : "What lands today, and when") + '</div>' +
       '<p class="hm-fd">' + (tr ? "Saatler senin saatinle (" + tz + "), yaklaşık. Veri gecikirse yayın da birkaç dakika kayabilir." : "Times in your own clock (" + tz + "), approximate. If source data is late, a release can slip by a few minutes.") + "</p><div class=\"sc-list\">";
     SCHED.forEach(function (x) {
-      var at = new Date(Date.UTC(y, mo, d, x[2] - 3, x[3])), hm = at.toLocaleTimeString(tr ? "tr-TR" : "en-GB", { hour: "2-digit", minute: "2-digit" });
+      var ukOff = /BST/.test(now.toLocaleString("en-GB", { timeZone: "Europe/London", timeZoneName: "short" })) ? 1 : 0;
+      var at = new Date(Date.UTC(y, mo, d, x[2] - (x[1] === "uk" ? ukOff : 3), x[3])), hm = at.toLocaleTimeString(tr ? "tr-TR" : "en-GB", { hour: "2-digit", minute: "2-digit" });
       var done = (S.feed || []).some(function (i) { return i.kind === x[0] && i.at && new Date(new Date(i.at).getTime() + 3 * 3600e3).toISOString().slice(0, 10) === ist; });
-      var st = done ? '<span class="sc-st ok">' + (tr ? "yayında" : "out") + "</span>" : (x[0] === "res" ? "" : '<span class="sc-st">' + (now < at ? (tr ? "bekleniyor" : "upcoming") : (tr ? "hazırlanıyor" : "in progress")) + "</span>");
+      var st = done ? '<span class="sc-st ok">' + (tr ? "yayında" : "out") + "</span>" : (x[0] === "res" ? "" : '<span class="sc-st">' + (now < at ? (tr ? "bekleniyor" : "upcoming") : x[0] === "gb_news" && now - at > 30 * 60e3 ? (tr ? "bugün haber yok" : "no news today") : (tr ? "hazırlanıyor" : "in progress")) + "</span>");
       h += '<div class="sc-row"><span class="sc-t">' + hm + '</span><span class="sc-n">' + esc(tr ? x[5] : x[4]) + "</span>" + st + "</div>"; });
     return h + "</div></div>";
   }
