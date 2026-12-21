@@ -562,7 +562,7 @@ nav.tabs .tree{display:none}
   function vToday() {
     var ds = days(), maxIdx = ds.length - 1;
     if (!paid()) { var n = ds.filter(function (d) { return allowed(d); }).length; maxIdx = Math.min(maxIdx, n); } // free: one step past the window shows the lock
-    if (S.goDay) { var gi = ds.indexOf(S.goDay); if (gi >= 0) S.dayIdx = gi; S.goDay = null; }   /* home news card opens its own day */
+    if (S.goDay && ds.length) { var gi = ds.indexOf(S.goDay); if (gi >= 0) S.dayIdx = gi; S.goDay = null; }   /* home news card opens its own day */
     S.dayIdx = Math.max(0, Math.min(S.dayIdx, Math.max(0, maxIdx))); var day = ds[S.dayIdx];
     var h = '<div class="fx" aria-hidden="true"><div class="orb" style="width:260px;height:260px;left:-80px;top:-40px;background:rgba(79,209,197,.26)"></div><div class="orb" style="width:220px;height:220px;right:-90px;top:140px;background:rgba(122,167,255,.2);animation-delay:-5s"></div></div>';
     h += '<div class="pad top row between" style="position:relative"><div class="row gap8"><button class="menu-btn" id="menu" aria-label="' + t("openm") + '">' + ic("menu", 20) + "</button>" + LOGO + '<div class="brand">Power <span>Analytics</span></div></div><div class="row gap8">' + badge("tb-tier") + '<button class="pill" id="lang" aria-label="' + t("lang") + '">' + ('<span data-l="en"' + (S.lang === "en" ? ' style="color:#e6ebf5;font-weight:700"' : '') + '>EN</span> · <span data-l="tr"' + (S.lang === "tr" ? ' style="color:#e6ebf5;font-weight:700"' : '') + '>TR</span>') + "</button></div></div>";
