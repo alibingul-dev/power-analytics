@@ -801,5 +801,15 @@ nav.tabs .tree{display:none}
   render();
 })();
 </script>
+<!-- Traffic: GoatCounter (poweranalytics), no cookies, no personal data. Counts only on the live path; each hash route counts as its own page. -->
+<script>window.goatcounter = { no_onload: true };</script>
+<script data-goatcounter="https://poweranalytics.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>(function () {
+  if (!/^\/power-analytics\//.test(location.pathname)) return;   /* test sites are not counted */
+  function path() { var r = location.hash.replace(/^#\/?/, "") || "home"; if (r.indexOf("post/") === 0) r = "post/" + (decodeURIComponent(r.slice(5)).split("#")[1] || "x"); return "/" + r; }
+  function send(n) { n = n || 0; if (window.goatcounter && window.goatcounter.count) { window.goatcounter.count({ path: path() }); } else if (n < 20) setTimeout(function () { send(n + 1); }, 500); }
+  window.addEventListener("hashchange", function () { send(); });
+  send();
+})();</script>
 </body>
 </html>
