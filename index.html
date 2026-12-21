@@ -77,6 +77,7 @@ a{color:var(--teal);text-decoration:none}button{font:inherit;color:inherit}
 .hm-hero{margin-top:28px;max-width:820px}.hm-kick{font:600 12px/1 Inter,sans-serif;letter-spacing:.24em;color:var(--teal)}
 .hm-h1{font:700 clamp(26px,3.4vw,42px)/1.15 var(--disp);margin:14px 0 10px;letter-spacing:-.5px;background:linear-gradient(90deg,#e6ebf5,#9fd8ff 60%,#4fd1c5);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .hm-sub{color:var(--mute);font-size:16px;margin:0}
+.hm-sched{margin-top:26px;padding:22px 26px;border-radius:22px;border:1px solid var(--line2);background:rgba(17,26,46,.45)}.sc-list{display:flex;flex-direction:column;margin-top:10px}.sc-row{display:flex;align-items:center;gap:14px;padding:9px 0;border-top:1px solid var(--line2)}.sc-row:first-child{border-top:0}.sc-t{font:600 15px var(--disp);color:var(--teal);min-width:52px}.sc-n{flex:1;font-size:14px}.sc-st{font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--mute);white-space:nowrap}.sc-st.ok{color:#4fd1c5;border-color:rgba(79,209,197,.45)}
 .hm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:30px}
 .hm-card{display:block;padding:20px 22px;border-radius:20px;background:linear-gradient(160deg,rgba(22,33,58,.95),rgba(13,21,38,.95));border:1px solid var(--line);color:var(--text);transition:transform .25s,border-color .25s,box-shadow .25s}
 .hm-card:hover{transform:translateY(-3px);border-color:rgba(79,209,197,.6);box-shadow:0 0 36px rgba(79,209,197,.18)}
@@ -303,7 +304,7 @@ nav.tabs .tree{display:none}
                   gb: { code: "GB", en: "Great Britain", tr: "Büyük Britanya", region: "Europe", src: "Elexon · NESO" } };
   /* Markets page only (Ali, 21 Dec 2026): Greece listed as a new market; opens its own tab (#/gr), not a Today feed */
   var XMARKETS = {};   /* live: only LinkedIn-posted series (Ali, 21 Dec 2026) */
-  var KIND = { tr: { dm1: "post1", d1: "post2", news: "news" }, gb: { dm1: "gb_post1", d1: "gb_post2" } };   // live: GB News is site-only, stays on test (21 Dec 2026)  // GB News (16 Dec 2026)
+  var KIND = { tr: { dm1: "post1", d1: "post2", news: "news" }, gb: { dm1: "gb_post1", d1: "gb_post2", news: "gb_news" } };   // GB News live (21 Dec 2026)  // GB News (16 Dec 2026)
   var L = {
     en: { today: "Today", markets: "Markets", news: "News", account: "Account", y: "D-1 · Yesterday", tm: "D+1 · Tomorrow", pub: "Publication day",
       read: "Read →", none: "No post for this on this day.", back: "Back", method: "Method", li: "View the post on LinkedIn", disc: "Descriptive analysis of published data. Not trading advice.",
@@ -318,7 +319,7 @@ nav.tabs .tree{display:none}
       inst_desk: "On desktop Chrome or Edge: click the install icon at the right end of the address bar.", inst_done: "Already installed: you are using the app.", close: "Close",
       locked: "Archive older than 7 days is for paid members", lockednews: "The full news archive is for paid members", goacc: "Go to Account →",
       free: "Free", tier: "Your tier", code_ph: "PA-XXXX-XXXX-XXXX", unlock: "Unlock", checking: "Checking…", signout: "Sign out",
-      bad: "This code was not recognised. Check each character; if it is right, the code may have expired or been cancelled.", down: "Could not load the code data. Try again shortly.",
+      bad: "This code was not recognised. Check each character; if it is right, the code may have expired or been cancelled.", codedown: "Could not load the code data. Try again shortly.",
       prodonly: "This code opens a product on the main site, not a tier here.", nocrypto: "This browser cannot check codes here (needs a secure https page).",
       acc_on: "Paid access is on in this browser.", mcp: "MCP access", prev: "Previous day", next: "Next day", openm: "Open menu", closem: "Close menu", menu: "Menu", main: "Main",
       pin: "Pin", region_eu: "Europe", posts: "posts" },
@@ -335,7 +336,7 @@ nav.tabs .tree{display:none}
       inst_desk: "Masaüstü Chrome veya Edge'de: adres çubuğunun sağ ucundaki yükle simgesine tıkla.", inst_done: "Zaten yüklü: uygulamayı kullanıyorsun.", close: "Kapat",
       locked: "7 günden eski arşiv ücretli üyelere açık", lockednews: "Tüm haber arşivi ücretli üyelere açık", goacc: "Hesaba git →",
       free: "Ücretsiz", tier: "Katmanın", code_ph: "PA-XXXX-XXXX-XXXX", unlock: "Aç", checking: "Kontrol ediliyor…", signout: "Çıkış yap",
-      bad: "Bu kod tanınmadı. Karakterleri kontrol et; doğruysa kodun süresi dolmuş ya da iptal edilmiş olabilir.", down: "Kod verisi yüklenemedi. Biraz sonra tekrar dene.",
+      bad: "Bu kod tanınmadı. Karakterleri kontrol et; doğruysa kodun süresi dolmuş ya da iptal edilmiş olabilir.", codedown: "Kod verisi yüklenemedi. Biraz sonra tekrar dene.",
       prodonly: "Bu kod burada bir katman değil, ana sitede bir ürün açıyor.", nocrypto: "Bu tarayıcı kodu burada kontrol edemiyor (güvenli https sayfası gerekir).",
       acc_on: "Bu tarayıcıda ücretli erişim açık.", mcp: "MCP erişimi", prev: "Önceki gün", next: "Sonraki gün", openm: "Menüyü aç", closem: "Menüyü kapat", menu: "Menü", main: "Ana menü",
       pin: "Sabitle", region_eu: "Avrupa", posts: "post" } };
@@ -392,13 +393,13 @@ nav.tabs .tree{display:none}
     if (!window.crypto || !crypto.subtle) return done(t("nocrypto"));
     done(t("checking"));
     try {
-      var L = await codeLookup(c); if (L === "down") return done(t("down"));
+      var L = await codeLookup(c); if (L === "down") return done(t("codedown"));
       if (L && !L.tier) return done(L.p ? t("prodonly") : t("bad"));
-      var tier = await proOpen(c); if (tier === "down") return done(t("down")); if (!tier) return done(t("bad"));
+      var tier = await proOpen(c); if (tier === "down") return done(t("codedown")); if (!tier) return done(t("bad"));
       var adm = await adminCheck(c);
       ls("pa-pro", c); ls("pa-tier", tier); ls("pa-admin", adm === true ? "1" : null);
       S.code = c; S.tier = tier; S.admin = adm === true; done("");
-    } catch (e) { done(t("down")); }
+    } catch (e) { done(t("codedown")); }
   }
   function signOut() { ["pa-pro", "pa-tier", "pa-prop", "pa-admin"].forEach(function (k) { ls(k, null); }); S.code = null; S.tier = "free"; S.admin = false; S.amsg = ""; render(); }
   // re-verify the admin hint in the background (tiny file), as legacy adminCheck does
@@ -513,6 +514,26 @@ nav.tabs .tree{display:none}
   function latestOf(c, kinds) {
     return (S.feed || []).filter(function (i) { return i.country === c && kinds.indexOf(i.kind) >= 0 && allowed(i.day); })
       .sort(function (a, b) { return a.day < b.day ? 1 : a.day > b.day ? -1 : 0; })[0] || null; }
+
+  /* Publication calendar (Ali, 21 Dec 2026): typical Istanbul times (UTC+3, no DST), shown in the reader's own clock */
+  var SCHED = [["news", "tr", 9, 30, "Türkiye · energy news", "Türkiye · enerji haberleri"],
+               ["res", "tr", 10, 0, "Türkiye · wind imbalance scorecard", "Türkiye · RES dengesizlik karnesi"],
+               ["gb_post2", "gb", 10, 30, "Great Britain · D+1 outlook", "Britanya · G+1 görünüm"],
+               ["post2", "tr", 12, 0, "Türkiye · D+1 outlook", "Türkiye · G+1 görünüm"],
+               ["gb_post1", "gb", 14, 15, "Great Britain · D-1 scorecard", "Britanya · G-1 karne"],
+               ["post1", "tr", 15, 15, "Türkiye · D-1 scorecard", "Türkiye · G-1 karne"]];
+  function vSched() {
+    var tr = S.lang === "tr", now = new Date(), ist = new Date(now.getTime() + 3 * 3600e3).toISOString().slice(0, 10), y = +ist.slice(0, 4), mo = +ist.slice(5, 7) - 1, d = +ist.slice(8, 10);
+    var off = -now.getTimezoneOffset() / 60, tz = "GMT" + (off >= 0 ? "+" : "") + off;
+    var h = '<div class="hm-sched"><div class="hm-kick">' + (tr ? "YAYIN TAKVİMİ" : "PUBLICATION CALENDAR") + '</div><div class="hm-ft">' + (tr ? "Bugün ne zaman ne gelir" : "What lands today, and when") + '</div>' +
+      '<p class="hm-fd">' + (tr ? "Saatler senin saatinle (" + tz + "), yaklaşık. Veri gecikirse yayın da birkaç dakika kayabilir." : "Times in your own clock (" + tz + "), approximate. If source data is late, a release can slip by a few minutes.") + "</p><div class=\"sc-list\">";
+    SCHED.forEach(function (x) {
+      var at = new Date(Date.UTC(y, mo, d, x[2] - 3, x[3])), hm = at.toLocaleTimeString(tr ? "tr-TR" : "en-GB", { hour: "2-digit", minute: "2-digit" });
+      var done = (S.feed || []).some(function (i) { return i.kind === x[0] && i.at && new Date(new Date(i.at).getTime() + 3 * 3600e3).toISOString().slice(0, 10) === ist; });
+      var st = done ? '<span class="sc-st ok">' + (tr ? "yayında" : "out") + "</span>" : (x[0] === "res" ? "" : '<span class="sc-st">' + (now < at ? (tr ? "bekleniyor" : "upcoming") : (tr ? "hazırlanıyor" : "in progress")) + "</span>");
+      h += '<div class="sc-row"><span class="sc-t">' + hm + '</span><span class="sc-n">' + esc(tr ? x[5] : x[4]) + "</span>" + st + "</div>"; });
+    return h + "</div></div>";
+  }
   function vHome() {
     var tr = S.lang === "tr";
     var h = '<div class="fx" aria-hidden="true"><div class="orb" style="width:320px;height:320px;left:-100px;top:-60px;background:rgba(79,209,197,.26)"></div><div class="orb" style="width:260px;height:260px;right:-90px;top:220px;background:rgba(122,167,255,.2);animation-delay:-5s"></div></div>';
@@ -523,16 +544,17 @@ nav.tabs .tree{display:none}
       (tr ? "Dünü oku, yarını gör. Yayımlanmış veriden, birimiyle, yorum katmadan." : "Read yesterday, see tomorrow. From published data, with units, without spin.") + "</p></div>";
     if (!S.feed) return h + '<div class="k" style="margin-top:24px">' + (S.err ? t("fail") : t("loading")) + "</div></div>";
     var cards = [["tr", latestOf("tr", ["news"]) || latestOf("tr", ["post2", "post1"]), tr ? "Türkiye · son haber" : "Türkiye · latest news"],
-                 ["gb", latestOf("gb", ["gb_post2", "gb_post1"]), false ? (tr ? "Britanya · son haber" : "Great Britain · latest news") : (tr ? "Britanya · son okuma" : "Great Britain · latest reading")]];
+                 ["gb", latestOf("gb", ["gb_news"]) || latestOf("gb", ["gb_post2", "gb_post1"]), latestOf("gb", ["gb_news"]) ? (tr ? "Britanya · son haber" : "Great Britain · latest news") : (tr ? "Britanya · son okuma" : "Great Britain · latest reading")]];
     h += '<div class="hm-grid">';
     cards.forEach(function (c) { var p = c[1]; if (!p) return; var q = content(p);
-      h += '<a class="hm-card" href="#/post/' + encodeURIComponent(p.key) + '"><div class="row between k"><span>' + esc(c[2]) + '</span><span>' + esc(fmtDay(p.day)) + '</span></div><div class="hm-hook">' + esc(q.hook) + '</div><div class="hm-more">' + (tr ? "Oku" : "Read") + " " + ic("right", 14) + "</div></a>"; });
+      h += '<a class="hm-card" href="' + (/news$/.test(p.kind) ? "#/go/" + c[0] + "/news/" + p.day : "#/post/" + encodeURIComponent(p.key)) + '"><div class="row between k"><span>' + esc(c[2]) + '</span><span>' + esc(fmtDay(p.day)) + '</span></div><div class="hm-hook">' + esc(q.hook) + '</div><div class="hm-more">' + (tr ? "Oku" : "Read") + " " + ic("right", 14) + "</div></a>"; });
     h += "</div>";
     var f = paid()
       ? { k: tr ? "AÇIK ÖZELLİĞİN" : "UNLOCKED FOR YOU", t: tr ? "Haber arşivi ve sinyal kalitesi" : "News archive and signal quality",
           d: tr ? "Her günün enerji haberleri, fiyata etkisiyle birlikte: güçlü, orta, zayıf. Arşivin tamamı senin; geçmiş sinyalleri bugünle karşılaştır." : "Every day's energy news with its price impact: strong, medium, weak. The whole archive is yours; compare past signals with today.", u: "#/news" }
       : { k: tr ? "SENİN İÇİN AÇIK" : "OPEN FOR YOU", t: tr ? "Günlük okumalar: dün ve yarın" : "Daily readings: yesterday and tomorrow",
           d: tr ? "Son 7 yayın gününün D-1 karnesi ve D+1 görünümü, klipleriyle. Bir piyasa seç, günün en sıkışık saatini ilk sen gör." : "The D-1 scorecard and D+1 outlook for the last 7 publication days, with clips. Pick a market and spot the day's tightest hour first.", u: "#/today" };
+    h += vSched();
     h += '<div class="hm-feat"><div class="hm-kick">' + f.k + '</div><div class="hm-ft">' + f.t + '</div><p class="hm-fd">' + f.d + '</p><a class="hm-btn" href="' + f.u + '">' + (tr ? "Devamını incele" : "Explore more") + " " + ic("right", 16) + "</a></div>";
     h += '<button class="hm-anim" id="replay" aria-label="' + (tr ? "Animasyonu oynat" : "Play the animation") + '"><span>' + (tr ? "Animasyon" : "Animation") + '</span><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>';
     return h + "</div>";
@@ -540,6 +562,7 @@ nav.tabs .tree{display:none}
   function vToday() {
     var ds = days(), maxIdx = ds.length - 1;
     if (!paid()) { var n = ds.filter(function (d) { return allowed(d); }).length; maxIdx = Math.min(maxIdx, n); } // free: one step past the window shows the lock
+    if (S.goDay) { var gi = ds.indexOf(S.goDay); if (gi >= 0) S.dayIdx = gi; S.goDay = null; }   /* home news card opens its own day */
     S.dayIdx = Math.max(0, Math.min(S.dayIdx, Math.max(0, maxIdx))); var day = ds[S.dayIdx];
     var h = '<div class="fx" aria-hidden="true"><div class="orb" style="width:260px;height:260px;left:-80px;top:-40px;background:rgba(79,209,197,.26)"></div><div class="orb" style="width:220px;height:220px;right:-90px;top:140px;background:rgba(122,167,255,.2);animation-delay:-5s"></div></div>';
     h += '<div class="pad top row between" style="position:relative"><div class="row gap8"><button class="menu-btn" id="menu" aria-label="' + t("openm") + '">' + ic("menu", 20) + "</button>" + LOGO + '<div class="brand">Power <span>Analytics</span></div></div><div class="row gap8">' + badge("tb-tier") + '<button class="pill" id="lang" aria-label="' + t("lang") + '">' + ('<span data-l="en"' + (S.lang === "en" ? ' style="color:#e6ebf5;font-weight:700"' : '') + '>EN</span> · <span data-l="tr"' + (S.lang === "tr" ? ' style="color:#e6ebf5;font-weight:700"' : '') + '>TR</span>') + "</button></div></div>";
@@ -736,7 +759,7 @@ nav.tabs .tree{display:none}
   new MutationObserver(function () { clearTimeout(fitBody.m); fitBody.m = setTimeout(fitBody, 30); }).observe(document.documentElement, { childList: true, subtree: true });
   function render() {
     var r = location.hash.replace(/^#\/?/, ""), html, tab = "today";
-    if (r.indexOf("go/") === 0) { var g = r.split("/"); if (MARKETS[g[1]]) { S.market = g[1]; ls("bae-market", g[1]); S.seg = g[2] || "d1"; S.dayIdx = 0; } location.replace("#/today"); return; }
+    if (r.indexOf("go/") === 0) { var g = r.split("/"); if (MARKETS[g[1]]) { S.market = g[1]; ls("bae-market", g[1]); S.seg = g[2] || "d1"; S.dayIdx = 0; S.goDay = g[3] || null; } location.replace("#/today"); return; }
     if (r.indexOf("post/") === 0) html = vPost(decodeURIComponent(r.slice(5)));
     else if (r === "markets") { html = vMarkets(); tab = "markets"; }
     else if (r === "news") { html = vNews(); tab = "news"; }
