@@ -595,7 +595,12 @@ nav.tabs > a.home-link{display:none}   /* phone: no logo inside the tab bar (des
       var ukOff = /BST/.test(now.toLocaleString("en-GB", { timeZone: "Europe/London", timeZoneName: "short" })) ? 1 : 0;
       var at = new Date(Date.UTC(y, mo, d, x[2] - (x[1] === "uk" ? ukOff : 3), x[3])), hm = at.toLocaleTimeString(tr ? "tr-TR" : "en-GB", { hour: "2-digit", minute: "2-digit" });
       var done = (S.feed || []).some(function (i) { return i.kind === x[0] && i.at && new Date(new Date(i.at).getTime() + 3 * 3600e3).toISOString().slice(0, 10) === ist; });
-      var st = done ? '<span class="sc-st ok">' + (tr ? "yayında" : "out") + "</span>" : (x[0] === "res" ? "" : '<span class="sc-st">' + (now < at ? (tr ? "bekleniyor" : "upcoming") : x[0] === "gb_news" && now - at > 30 * 60e3 ? (tr ? "bugün haber yok" : "no news today") : (tr ? "hazırlanıyor" : "in progress")) + "</span>");
+      if (x[0] === "res") {   /* the scorecard is not in the feed: today's release = yesterday's card in res/index.json (Ali, 22 Dec 2026) */
+        if (!S.resIdx && !S.resErr && !S.resAsked) { S.resAsked = 1; loadRes(null); }
+        var yd = new Date(Date.UTC(y, mo, d - 1)).toISOString().slice(0, 10);
+        done = (S.resIdx || []).some(function (r) { return r.day === yd; });
+      }
+      var st = done ? '<span class="sc-st ok">' + (tr ? "yayında" : "out") + "</span>" : ('<span class="sc-st">' + (now < at ? (tr ? "bekleniyor" : "upcoming") : x[0] === "gb_news" && now - at > 30 * 60e3 ? (tr ? "bugün haber yok" : "no news today") : (tr ? "hazırlanıyor" : "in progress")) + "</span>");
       h += '<div class="sc-row"><span class="sc-t">' + hm + '</span><span class="sc-n">' + esc(tr ? x[5] : x[4]) + "</span>" + st + "</div>"; });
     return h + "</div></div>";
   }
