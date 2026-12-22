@@ -741,18 +741,17 @@ nav.tabs .tree{display:none}
     var h = '<div class="pad top row between" style="position:relative"><div class="row gap8"><button class="menu-btn" id="menu" aria-label="' + t("openm") + '">' + ic("menu", 20) + "</button>" + LOGO + '<div class="brand">Power <span>Analytics</span></div></div><div class="row gap8"><button class="pill" id="lang" aria-label="' + t("lang") + '">' + ('<span data-l="en"' + (S.lang === "en" ? ' style="color:#e6ebf5;font-weight:700"' : '') + '>EN</span> · <span data-l="tr"' + (S.lang === "tr" ? ' style="color:#e6ebf5;font-weight:700"' : '') + '>TR</span>') + "</button></div></div>";
     h += '<div class="pad"><div class="today-grid"><div class="tg-a">';
     if (!S.feed) return h + '<div class="k" style="margin-top:18px">' + t("loading") + "</div></div></div></div>";
-    var L = S.feed.filter(function (i) { return i.kind === "reg"; }).sort(function (a, b) { return a.analysis_date < b.analysis_date ? 1 : a.analysis_date > b.analysis_date ? -1 : 0; });
+    var L = S.feed.filter(function (i) { return i.kind === "reg"; }).sort(function (a, b) { return a.analysis_date < b.analysis_date ? 1 : a.analysis_date > b.analysis_date ? -1 : 0; }).slice(0, 7);   /* the arrows reach the last 7 issues, all free (Ali, 22 Dec 2026) */
     if (!L.length) return h + '<div class="empty" style="margin-top:18px">' + t("none") + "</div></div></div></div>";
     S.regI = Math.max(0, Math.min(S.regI || 0, L.length - 1));
     var p = L[S.regI], mv = med(p), q = content(p);
     /* same frame as the D+1 page (Ali, 22 Dec 2026): date row on top, clip left, text right */
     h += '<div class="row between" style="margin-top:18px"><button class="ibtn" id="gprev" aria-label="' + t("prev") + '"' + (S.regI >= L.length - 1 ? " disabled" : "") + ">" + ic("left", 16) + '</button><div style="text-align:center"><div style="font:600 15px var(--disp)">' + esc(fmtDay(p.analysis_date, true)) + '</div><div class="k">' + t("reg") + "</div></div>" + '<button class="ibtn" id="gnext" aria-label="' + t("next") + '"' + (S.regI <= 0 ? " disabled" : "") + ">" + ic("right", 16) + "</button></div>";
     h += '</div><div class="tg-b" style="margin-top:18px">';
-    if (!allowed(p.day)) return h + locked() + "</div></div></div>";
     var hk = '<div class="row between k"><span>' + esc(fmtDay(p.analysis_date)) + '</span><span style="color:#4fd1c5">' + t("reg") + '</span></div>';
     h += '<div class="pcard hero"><div class="sweep" aria-hidden="true"></div><div class="hk1">' + hk + '</div>' +
       (mv && mv.src ? '<div class="media" style="margin-top:12px;border-radius:14px"><video src="' + MU(mv.src) + '" autoplay muted loop playsinline preload="metadata" aria-label="' + esc(q.hook) + '"></video></div>' : "") + "</div>";
-    h += '</div><div class="tg-c"><div class="hk2">' + hk + '</div><div class="inline-post"><div class="body" style="flex:none"><p>' + esc(q.hook) + "</p></div>" + '<div class="note">' + t("disc") + "</div></div>";
+    h += '</div><div class="tg-c"><div class="hk2">' + hk + '</div><div class="inline-post"><div class="body" style="flex:none"><p>' + esc(q.hook) + "</p></div>" + (p.post_id ? '<a class="lbtn" target="_blank" rel="noopener" href="https://www.linkedin.com/feed/update/' + esc(p.post_id) + '/">' + t("li") + ic("ext", 14) + "</a>" : "") + '<div class="note">' + t("disc") + "</div></div>";
     return h + "</div></div></div>";
   }
   function vPost(key) {
