@@ -99,5 +99,6 @@ document.getElementById("f").onsubmit=async e=>{e.preventDefault();const c=docum
 (function(){let h=null;try{h=JSON.parse(sessionStorage.getItem("pa-prod")||"null");sessionStorage.removeItem("pa-prod")}catch(e){}
   if(h&&h.p===PID&&h.c){document.getElementById("code").value=h.c;document.getElementById("f").requestSubmit()}})();
 </script>
+<script src="count.js"></script>
 </body>
 </html>
