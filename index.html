@@ -497,7 +497,8 @@ nav.tabs > a.home-link{display:none}   /* phone: no logo inside the tab bar (des
       var cutK = h.length;
       /* Daily / Monthly as dropdowns (Ali, 16 Dec 2026): Daily = Özet + RES card (TR) + Fiyat tahmini (TR); Monthly = Fiyat tahmini (TR) */
       var dl = [[t("sum"), "#/go/" + k + "/d1", sel]];
-      if (k === "tr") dl.push([t("res"), "#/res", cur === "res"]);   /* RES card live (Ali, 21 Dec 2026) */
+      if (k === "tr") dl.push([t("res"), "#/res", cur === "res"]);
+      if (k === "tr") dl.push([t("pf"), "#/tr-dpf", cur === "tr-dpf"]);   /* daily price forecast live (Ali, 22 Dec 2026) */   /* RES card live (Ali, 21 Dec 2026) */
       if (k === "tr") dl.push([t("reg"), "#/reg", cur === "reg"]);   /* Mevzuat Takibi: a Türkiye page like Özet (Ali, 22 Dec 2026) */
       h += dd(k + "-d", t("daily"), dl);
       h += '<div class="soon" aria-disabled="true">' + t("weekly") + "<span>· " + t("soon") + "</span></div>";
@@ -750,6 +751,67 @@ nav.tabs > a.home-link{display:none}   /* phone: no logo inside the tab bar (des
     h += '</div><div class="note">' + t("disc") + "</div></div></div></div>";
     return h + "</div>";
   }
+  /* TR daily price forecast (Ali, 22 Dec 2026): date row in the boxed nav, chart + key numbers left, "why it missed" GIF right */
+  var DPF_MEDIA = RES_BASE.replace(/res\/$/, "dpf/");
+  function loadDpf() {
+    if (!S.dpf && !S.dpfErr) getJSON(BASE + "dpf-public.json").then(function (r) { S.dpf = r; render(); }).catch(function () { S.dpfErr = 1; render(); });
+    return S.dpf;
+  }
+  function dpfChart(r, tr) {
+    var Wd = 460, Hd = 260, L = 46, Rr = 8, T0 = 16, B = 30, a = r.actual, f = r.fc, d1 = r.naive_d1, bd = r.band || {};
+    var all = f.concat(a || [], d1 || [], bd.lo || [], bd.hi || []).filter(function (v) { return v != null; });
+    var lo = Math.min.apply(null, all), hi = Math.max.apply(null, all), pad = (hi - lo) * 0.08 + 1; lo -= pad; hi += pad;
+    var X = function (i) { return L + i * (Wd - L - Rr) / 23; }, Y = function (v) { return T0 + (hi - v) / (hi - lo) * (Hd - T0 - B); };
+    var line = function (arr) { return arr.map(function (v, i) { return (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1); }).join(" "); };
+    var g = '<svg viewBox="0 0 ' + Wd + " " + Hd + '" style="width:100%;height:auto;display:block" role="img" aria-label="' + (tr ? "Saatlik tahmin ve gerçekleşen fiyat" : "Hourly forecast and actual price") + '">';
+    for (var k = 0; k <= 4; k++) { var v = lo + (hi - lo) * k / 4; g += '<line x1="' + L + '" x2="' + (Wd - Rr) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#1c2733"/><text x="' + (L - 6) + '" y="' + (Y(v) + 4) + '" fill="#7f8b99" font-size="11" text-anchor="end">' + nf(v) + "</text>"; }
+    g += '<text x="4" y="10" fill="#7f8b99" font-size="10">TL/MWh</text>';
+    for (var h = 0; h < 24; h += 3) g += '<text x="' + X(h) + '" y="' + (Hd - 12) + '" fill="#7f8b99" font-size="11" text-anchor="middle">' + (h < 10 ? "0" : "") + h + ":00</text>";
+    if (bd.lo && bd.hi) g += '<path d="' + line(bd.hi) + " " + bd.lo.slice().reverse().map(function (v, i) { return "L" + X(23 - i).toFixed(1) + " " + Y(v).toFixed(1); }).join(" ") + ' Z" fill="rgba(56,189,248,.12)" stroke="none"/>';
+    if (d1) g += '<path d="' + line(d1) + '" fill="none" stroke="#7f8b99" stroke-width="1.4" stroke-dasharray="4 4"/>';
+    g += '<path d="' + line(f) + '" fill="none" stroke="#38bdf8" stroke-width="2.4"/>';
+    if (a) g += '<path d="' + line(a) + '" fill="none" stroke="#f2f5f8" stroke-width="2.4"/>';
+    g += "</svg>";
+    var lg = function (c, t, dash) { return '<span style="display:inline-flex;align-items:center;gap:6px;margin-right:14px"><i style="display:inline-block;width:18px;height:0;border-top:' + (dash ? "2px dashed " : "3px solid ") + c + '"></i>' + t + "</span>"; };
+    return '<div class="k" style="margin:10px 0 6px;font-size:12px">' + (a ? lg("#f2f5f8", tr ? "Gerçekleşen" : "Actual") : "") + lg("#38bdf8", tr ? "Tahmin" : "Forecast") + (d1 ? lg("#7f8b99", tr ? "Dün" : "Yesterday", 1) : "") +
+      (bd.lo ? '<span style="display:inline-flex;align-items:center;gap:6px"><i style="display:inline-block;width:14px;height:10px;background:rgba(56,189,248,.25)"></i>' + (tr ? "Bant (%80)" : "Band (80%)") + "</span>" : "") + "</div>" + g;
+  }
+  function vDpf() {
+    var tr = S.lang === "tr", L2 = tr ? "tr" : "en", D = loadDpf();
+    var h = topBar() + '<div class="pad"><div class="today-grid rk-tg"><div class="tg-a">';
+    if (S.dpfErr) return h + '<div class="empty" style="margin-top:18px">' + t("fail") + "</div></div></div></div>";
+    if (!D) return h + '<div class="k" style="margin-top:18px">' + t("loading") + "</div></div></div></div>";
+    var L = (D.days || []).filter(function (r) { return r.actual; }).slice().reverse();
+    if (D.live && D.live.fc) L.unshift(D.live);
+    if (!L.length) return h + '<div class="empty" style="margin-top:18px">' + t("fail") + "</div></div></div></div>";
+    S.dpfI = Math.max(0, Math.min(S.dpfI || 0, L.length - 1));
+    var r = L[S.dpfI], live = !r.actual;
+    h += '<div class="row between" style="margin-top:18px"><button class="ibtn" id="fprev" aria-label="' + t("prev") + '"' + (S.dpfI >= L.length - 1 ? " disabled" : "") + ">" + ic("left", 16) + '</button><div style="text-align:center"><div style="font:600 15px var(--disp)">' + esc(fmtDay(r.date, true)) + '</div><div class="k">' +
+      (live ? (tr ? "Yarın için tahmin (G+1)" : "Forecast for tomorrow (D+1)") : (tr ? "Değerlendirilen gün" : "Day evaluated")) + '</div></div><button class="ibtn" id="fnext" aria-label="' + t("next") + '"' + (S.dpfI <= 0 ? " disabled" : "") + ">" + ic("right", 16) + "</button></div>";
+    h += "</div>";
+    var avg = function (x) { return x.reduce(function (p, q) { return p + q; }, 0) / x.length; };
+    var fa = avg(r.fc), aa = r.actual ? avg(r.actual) : null, df = aa == null ? null : fa - aa;
+    var HK = '<div class="k" style="text-align:right;color:#4fd1c5">' + t("pf") + "</div>" +
+      '<div style="font:700 22px/1.25 var(--disp);margin-top:6px">' + (live ? (tr ? "Yarının saatlik fiyat tahmini" : "Tomorrow's hourly price forecast") : (tr ? "Tahmin neden saptı?" : "Why did the forecast miss?")) + "</div>";
+    h += '<div class="tg-b"><div class="pcard hero"><div class="sweep" aria-hidden="true"></div><div class="hk1">' + HK + "</div>" +
+      (live ? '<div class="k" style="margin-top:12px">' + (tr ? "Fiyat açıklanınca bu günün sapma analizi burada yayımlanır." : "Once the price is out, this day's miss analysis appears here.") + "</div>"
+        : '<div class="media" style="margin-top:12px;border-radius:14px;overflow:hidden"><img src="' + DPF_MEDIA + "why-" + r.date + "-" + L2 + '.gif" alt="' + (tr ? "Tahmin neden saptı, saat saat" : "Why the forecast missed, hour by hour") + '" style="display:block;width:100%;height:auto" onerror="this.parentNode.outerHTML=\'<div class=k style=margin-top:12px>' + (tr ? "Bu günün klibi hazırlanıyor." : "This day\\'s clip is being prepared.") + '</div>\'"></div>') + "</div></div>";
+    h += '<div class="tg-c"><div class="hk2">' + HK + '</div><div class="inline-post"><div class="rk-body">';
+    function tile(lab, val, sub, color) { return '<div class="rk-tile"><div class="rk-l">' + lab + '</div><div class="rk-v" style="color:' + (color || "var(--text)") + '">' + val + '<span class="rk-u">TL/MWh</span></div>' + (sub ? '<div class="rk-s">' + sub + "</div>" : "") + "</div>"; }
+    var sgn = function (v) { return (v > 0 ? "+" : v < 0 ? "−" : "") + nf(Math.abs(v)); };
+    h += '<div class="rk-groups" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">' +
+      tile(tr ? "Tahmin ortalaması" : "Forecast average", nf(fa), tr ? "24 saatin ortalaması" : "average of 24 hours", "#38bdf8") +
+      (aa != null ? tile(tr ? "Gerçekleşen ortalama" : "Actual average", nf(aa), tr ? "24 saatin ortalaması" : "average of 24 hours") +
+        tile(tr ? "Fark" : "Gap", sgn(df), tr ? "tahmin − gerçekleşen; + = tahmin yüksek" : "forecast − actual; + = forecast high", Math.abs(df) > 150 ? "#e0483e" : "var(--text)") +
+        tile(tr ? "Saatlik ortalama sapma" : "Average hourly miss", nf(r.mae), (tr ? "dünü kopyalamak: " : "copying yesterday: ") + nf(r.mae_d1) + " TL/MWh", r.mae < r.mae_d1 ? "#22c27a" : "#e0483e") : "") + "</div>";
+    if (aa != null && r.wape != null) h += '<div class="k" style="margin-top:8px;font-size:12px">WAPE ' + (tr ? "%" + nf(r.wape, 1) : nf(r.wape, 1) + "%") + " · " + (tr ? "dünü kopyalamak %" + nf(r.wape_d1, 1) : "copying yesterday " + nf(r.wape_d1, 1) + "%") + "</div>";
+    h += '<div class="meth" style="margin-top:12px">' + dpfChart(r, tr) + "</div>";
+    var meth = tr ? "Kaynak: EPİAŞ Şeffaflık Platformu · gün öncesi piyasa takas fiyatı (PTF), toplu arz ve talep teklif eğrileri, eşleşme miktarı.\n\nTahmin, teslimattan bir gün önce 12:30 piyasa kapanışından önce yapılır; ücretsiz görünümde 12:30'dan sonra yayımlanır. Bant: geçmiş sapmalardan %80 aralık. Klip, fiyat açıklandıktan sonra farkı satış teklifleri, alış teklifleri, modelin beklentisi ve açıklanamayan kısım olarak ayırır."
+      : "Source: EPİAŞ Transparency Platform · day-ahead market clearing price (PTF), aggregate supply and demand bid curves, matched quantity.\n\nThe forecast is made before the 12:30 market gate on the day before delivery; the free view shows it after 12:30. Band: the 80% range of past misses. The clip splits the miss, after the price is out, into sellers' offers, buyers' bids, the model's expectation and the unexplained part.";
+    h += '<details class="meth rk-det" style="margin-top:12px"><summary class="mh">' + t("res_meth") + '</summary><div class="mb">' + esc(meth) + "</div></details>";
+    h += '</div><div class="note">' + t("disc") + "</div></div></div></div>";
+    return h + "</div>";
+  }
   /* Regulation Watch (Ali, 22 Dec 2026): Türkiye page like Özet; the date row on top steps between issues (clip + text) */
   function vReg() {
     var h = '<div class="pad top row between" style="position:relative"><div class="row gap8"><button class="menu-btn" id="menu" aria-label="' + t("openm") + '">' + ic("menu", 20) + "</button>" + LOGO + '<div class="brand">Power <span>Analytics</span></div></div><div class="row gap8"><button class="pill" id="lang" aria-label="' + t("lang") + '">' + ('<span data-l="en"' + (S.lang === "en" ? ' style="color:#e6ebf5;font-weight:700"' : '') + '>EN</span> · <span data-l="tr"' + (S.lang === "tr" ? ' style="color:#e6ebf5;font-weight:700"' : '') + '>TR</span>') + "</button></div></div>";
@@ -953,6 +1015,7 @@ nav.tabs > a.home-link{display:none}   /* phone: no logo inside the tab bar (des
     else if (r === "version") html = vVersion();
     else if (r === "today") html = vToday();
     else if (r === "res") html = vRes();
+    else if (r === "tr-dpf") html = vDpf();
     else if (r === "reg") html = vReg();   /* Regulation Watch page with date nav between issues (22 Dec 2026) */
     /* live: price forecasts and Greece stay on power-analytics-test (21 Dec 2026) */
     else { html = vHome(); tab = "home"; }
@@ -983,6 +1046,8 @@ nav.tabs > a.home-link{display:none}   /* phone: no logo inside the tab bar (des
       if (ch && bp && bn) { bp.onclick = function (e) { go(e, -1); }; bn.onclick = function (e) { go(e, 1); }; }
     })();
     on("rprev", function () { S.resI = (S.resI || 0) + 1; render(); });
+    on("fprev", function () { S.dpfI = (S.dpfI || 0) + 1; render(); });
+    on("fnext", function () { S.dpfI = Math.max(0, (S.dpfI || 0) - 1); render(); });
     on("gprev", function () { S.regI = (S.regI || 0) + 1; render(); });
     on("gnext", function () { S.regI = Math.max(0, (S.regI || 0) - 1); render(); });
     on("rnext", function () { S.resI = Math.max(0, (S.resI || 0) - 1); render(); });
