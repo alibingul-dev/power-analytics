@@ -850,7 +850,8 @@ nav.tabs > a.home-link{display:none}   /* phone: no logo inside the tab bar (des
     ["mcp", "MCP access", "Ask your own AI assistant about every reading", "MCP erişimi", "Kendi yapay zekâ asistanına tüm okumaları sor"],
     ["alerts", "Alerts", "A message when the day's reading lands", "Uyarılar", "Günün okuması gelince bildirim"],
     ["bess", "BESS scenarios", "Battery strategy simulation", "BESS senaryoları", "Batarya stratejisi simülasyonu"],
-    ["app", "iOS and Android app", "Power Analytics in the app stores", "iOS ve Android uygulaması", "Power Analytics uygulama mağazalarında"]];
+    ["ios", "iOS app", "Power Analytics on the App Store", "iOS uygulaması", "Power Analytics App Store'da"],
+    ["android", "Android app", "Power Analytics on Google Play", "Android uygulaması", "Power Analytics Google Play'de"]];
   function myVotes() { return (ls("pa-votes") || "").split(",").filter(Boolean); }
   function vote(id) {
     var v = myVotes(); if (v.indexOf(id) >= 0) return; v.push(id); ls("pa-votes", v.join(","));
