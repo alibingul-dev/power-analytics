@@ -491,8 +491,8 @@ nav.tabs .tree{display:none}
       /* Daily / Monthly as dropdowns (Ali, 16 Dec 2026): Daily = Özet + RES card (TR) + Fiyat tahmini (TR); Monthly = Fiyat tahmini (TR) */
       var dl = [[t("sum"), "#/go/" + k + "/d1", sel]];
       if (k === "tr") dl.push([t("res"), "#/res", cur === "res"]);   /* RES card live (Ali, 21 Dec 2026) */
+      if (k === "tr") dl.push([t("reg"), "#/reg", cur === "reg"]);   /* Mevzuat Takibi: a Türkiye page like Özet (Ali, 22 Dec 2026) */
       h += dd(k + "-d", t("daily"), dl);
-      if (k === "tr") h += dd("tr-reg", t("reg"), [[t("reg_last"), "#/reg", cur === "reg"]]);   /* Regulation Watch on the site, not LinkedIn (Ali, 22 Dec 2026) */
       h += '<div class="soon" aria-disabled="true">' + t("weekly") + "<span>· " + t("soon") + "</span></div>";
       h += '<div class="soon" aria-disabled="true">' + t("monthly") + "<span>· " + t("soon") + "</span></div>";
       if (col) h = h.slice(0, cutK);   /* collapsed: header only */
@@ -736,6 +736,25 @@ nav.tabs .tree{display:none}
     h += '</div><div class="note">' + t("disc") + "</div></div></div></div>";
     return h + "</div>";
   }
+  /* Regulation Watch (Ali, 22 Dec 2026): Türkiye page like Özet; the date row on top steps between issues (clip + text) */
+  function vReg() {
+    var h = '<div class="pad top row between" style="position:relative"><div class="row gap8"><button class="menu-btn" id="menu" aria-label="' + t("openm") + '">' + ic("menu", 20) + "</button>" + LOGO + '<div class="brand">Power <span>Analytics</span></div></div><div class="row gap8"><button class="pill" id="lang" aria-label="' + t("lang") + '">' + ('<span data-l="en"' + (S.lang === "en" ? ' style="color:#e6ebf5;font-weight:700"' : '') + '>EN</span> · <span data-l="tr"' + (S.lang === "tr" ? ' style="color:#e6ebf5;font-weight:700"' : '') + '>TR</span>') + "</button></div></div>";
+    h += '<div class="pad"><div class="today-grid"><div class="tg-a">';
+    if (!S.feed) return h + '<div class="k" style="margin-top:18px">' + t("loading") + "</div></div></div></div>";
+    var L = S.feed.filter(function (i) { return i.kind === "reg"; }).sort(function (a, b) { return a.analysis_date < b.analysis_date ? 1 : a.analysis_date > b.analysis_date ? -1 : 0; });
+    if (!L.length) return h + '<div class="empty" style="margin-top:18px">' + t("none") + "</div></div></div></div>";
+    S.regI = Math.max(0, Math.min(S.regI || 0, L.length - 1));
+    var p = L[S.regI], mv = med(p), q = content(p);
+    /* same frame as the D+1 page (Ali, 22 Dec 2026): date row on top, clip left, text right */
+    h += '<div class="row between" style="margin-top:18px"><button class="ibtn" id="gprev" aria-label="' + t("prev") + '"' + (S.regI >= L.length - 1 ? " disabled" : "") + ">" + ic("left", 16) + '</button><div style="text-align:center"><div style="font:600 15px var(--disp)">' + esc(fmtDay(p.analysis_date, true)) + '</div><div class="k">' + t("reg") + "</div></div>" + '<button class="ibtn" id="gnext" aria-label="' + t("next") + '"' + (S.regI <= 0 ? " disabled" : "") + ">" + ic("right", 16) + "</button></div>";
+    h += '</div><div class="tg-b" style="margin-top:18px">';
+    if (!allowed(p.day)) return h + locked() + "</div></div></div>";
+    var hk = '<div class="row between k"><span>' + esc(fmtDay(p.analysis_date)) + '</span><span style="color:#4fd1c5">' + t("reg") + '</span></div>';
+    h += '<div class="pcard hero"><div class="sweep" aria-hidden="true"></div><div class="hk1">' + hk + '</div>' +
+      (mv && mv.src ? '<div class="media" style="margin-top:12px;border-radius:14px"><video src="' + MU(mv.src) + '" autoplay muted loop playsinline preload="metadata" aria-label="' + esc(q.hook) + '"></video></div>' : "") + "</div>";
+    h += '</div><div class="tg-c"><div class="hk2">' + hk + '</div><div class="inline-post"><div class="body" style="flex:none"><p>' + esc(q.hook) + "</p></div>" + '<div class="note">' + t("disc") + "</div></div>";
+    return h + "</div></div></div>";
+  }
   function vPost(key) {
     var p = (S.feed || []).filter(function (i) { return i.key === key; })[0];
     var h = '<div class="pad top row gap12"><a class="ibtn" href="#/" aria-label="' + t("back") + '">' + ic("left", 18) + "</a>";
@@ -865,7 +884,7 @@ nav.tabs .tree{display:none}
     else if (r === "account") { html = vAccount(); tab = "account"; }
     else if (r === "today") html = vToday();
     else if (r === "res") html = vRes();
-    else if (r === "reg") { var rp = latestOf("tr", ["reg"]); html = rp ? vPost(rp.key) : vPost("none#reg"); }   /* latest Regulation Watch issue (22 Dec 2026) */
+    else if (r === "reg") html = vReg();   /* Regulation Watch page with date nav between issues (22 Dec 2026) */
     /* live: price forecasts and Greece stay on power-analytics-test (21 Dec 2026) */
     else { html = vHome(); tab = "home"; }
     document.documentElement.lang = S.lang;
@@ -895,6 +914,8 @@ nav.tabs .tree{display:none}
       if (ch && bp && bn) { bp.onclick = function (e) { go(e, -1); }; bn.onclick = function (e) { go(e, 1); }; }
     })();
     on("rprev", function () { S.resI = (S.resI || 0) + 1; render(); });
+    on("gprev", function () { S.regI = (S.regI || 0) + 1; render(); });
+    on("gnext", function () { S.regI = Math.max(0, (S.regI || 0) - 1); render(); });
     on("rnext", function () { S.resI = Math.max(0, (S.resI || 0) - 1); render(); });
     document.querySelectorAll(".rk-day").forEach(function (el) { el.onclick = function () { S.resI = +el.getAttribute("data-ri"); render(); }; });
     on("next", function () { S.dayIdx = Math.max(0, S.dayIdx - 1); render(); });
