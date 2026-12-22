@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T14:28:31Z",
+ "updated": "2026-12-22T06:29:50Z",
  "items": [
   {
    "kind": "gb",
@@ -224,6 +224,14 @@
    "src": "media/news-2026-12-21.mp4",
    "poster": "media/news-2026-12-21.jpg",
    "duration_s": 77.2
+  },
+  {
+   "kind": "news",
+   "label": "TR energy news",
+   "date": "2026-12-22",
+   "src": "media/news-2026-12-22.mp4",
+   "poster": "media/news-2026-12-22.jpg",
+   "duration_s": 88.9
   },
   {
    "kind": "tr",
