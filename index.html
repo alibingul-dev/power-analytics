@@ -122,6 +122,7 @@ nav.tabs a[aria-current=page]{color:var(--teal);font-weight:600}
 .drawer .panel{position:absolute;top:0;bottom:0;left:0;width:min(300px,82vw);background:#0b1220;border-right:1px solid var(--line);padding:max(22px,env(safe-area-inset-top)) 14px 24px;overflow-y:auto;animation:slide .22s ease-out}
 @keyframes slide{from{transform:translateX(-100%)}}
 .tree .mk-h.mk-hc{pointer-events:auto;cursor:pointer;display:flex;align-items:center;gap:7px;padding:4px 4px 4px 0;border-radius:8px}.tree .mk-h.mk-hc:hover{background:rgba(79,209,197,.06)}.chev2{width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .15s;margin:0 3px 0 4px;flex:none}.chev2.open{transform:rotate(45deg)}.mk-x{margin-left:auto;background:none;border:0;color:var(--mute);font-size:16px;line-height:1;width:24px;height:24px;border-radius:6px;cursor:pointer;flex:none}.mk-x:hover{color:#f6ad55;background:rgba(246,173,85,.1)}.mv+.mk-x{margin-left:4px}
+.ver{display:block;text-align:center;margin:2px 8px 12px;font:500 11px ui-monospace,monospace;letter-spacing:1px;color:var(--mute);text-decoration:none}.ver:hover{color:#4fd1c5}
 .me-box{margin:14px 8px 6px;padding-top:12px;border-top:1px solid var(--line2);display:flex;flex-direction:column;align-items:center;gap:6px}.me-name{font-weight:700;font-size:14px;color:#e6ebf5}.me-in{color:#8d9ab5;display:inline-flex;padding:4px;border-radius:6px}.me-in:hover{color:#fff}
 .dnav{display:flex;flex-direction:column;gap:2px;margin:4px 0 6px;padding-bottom:8px;border-bottom:1px solid var(--line2)}.dnav a{display:flex;align-items:center;gap:12px;padding:11px 10px;border-radius:12px;color:#c9d3e6;text-decoration:none;font-size:15px;font-weight:500}.dnav a[aria-current]{color:#4fd1c5;background:rgba(79,209,197,.08)}
 .side-h{display:flex;align-items:center;justify-content:space-between;margin:14px 8px 2px;font:500 10px ui-monospace,monospace;letter-spacing:1.4px;text-transform:uppercase;color:var(--mute)}.side-b{background:none;border:1px solid var(--line2);color:var(--mute);border-radius:999px;padding:3px 9px;font:500 11px var(--body,inherit);letter-spacing:0;text-transform:none;cursor:pointer}.side-b.on{color:#4fd1c5;border-color:rgba(79,209,197,.5)}.side-tip{margin:4px 8px 6px;font-size:11px;color:var(--mute)}.mk-g{border-radius:12px;transition:background .15s,outline-color .15s}.mk-g.edit{outline:1px dashed var(--line2);outline-offset:-2px;margin:6px 2px;padding-bottom:4px;cursor:grab}.mk-g.drag{opacity:.45}.mk-g.over{outline:2px solid rgba(79,209,197,.7)}.mk-g.edit .mk-h{pointer-events:auto;display:flex;align-items:center;gap:6px}.grip{color:var(--mute);letter-spacing:-2px}.mv{margin-left:auto;display:flex;gap:4px}.mv button{background:none;border:1px solid var(--line2);color:#e6ebf5;border-radius:6px;width:22px;height:22px;cursor:pointer;font-size:12px}.mv button:disabled{opacity:.3;cursor:default}.feat-t{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px}.feat-t th{text-align:left;font:500 11px ui-monospace,monospace;letter-spacing:1px;text-transform:uppercase;color:var(--mute);padding:8px 10px;border-bottom:1px solid var(--line2)}.feat-t td{padding:11px 10px;border-bottom:1px solid var(--line2);vertical-align:middle}.feat-t tr:last-child td{border-bottom:0}.feat-t td b{font-weight:600}.vote{background:rgba(79,209,197,.08);border:1px solid rgba(79,209,197,.45);color:#4fd1c5;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}.vote[disabled]{background:none;border-color:var(--line2);color:var(--mute);cursor:default}.feat-box{margin-top:10px;padding:18px;border-radius:18px;border:1px solid rgba(79,209,197,.35);background:linear-gradient(160deg,rgba(79,209,197,.07),rgba(17,26,46,.5) 45%);box-shadow:0 0 0 1px rgba(79,209,197,.06),0 12px 40px -20px rgba(79,209,197,.35)}
@@ -508,6 +509,7 @@ nav.tabs > a.home-link{display:none}   /* phone: no logo inside the tab bar (des
     h += '<a href="#" class="inst" data-install>' + ic("install", 16, 'style="margin-right:10px"') + t("install") + "</a>";
     /* author link, LinkedIn only (Ali, 22 Dec 2026) */
     h += '<div class="me-box"><div class="me-name">Ali Bingül</div><a class="me-in" href="https://www.linkedin.com/in/ali-bing%C3%BCl-b0666a30" target="_blank" rel="noopener" aria-label="Ali Bingül · LinkedIn" title="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></div>';
+    h += '<a class="ver" href="#/version" title="' + (S.lang === "tr" ? "Sürüm notları" : "Release notes") + '">v' + VERSION + "</a>";   /* site version (Ali, 22 Dec 2026) */
     return h + "</div>";
   }
   S.dd = S.dd || {};
@@ -863,6 +865,28 @@ nav.tabs > a.home-link{display:none}   /* phone: no logo inside the tab bar (des
       h += "<tr><td><b>" + esc(tr ? f[3] : f[1]) + '</b></td><td class="k">' + esc(tr ? f[4] : f[2]) + '</td><td style="text-align:right"><button class="vote" data-vote="' + f[0] + '"' + (on ? " disabled" : "") + ">" + (on ? "✓ " + t("voted") : t("vote")) + "</button></td></tr>"; });
     return h + "</tbody></table></div>";
   }
+
+  /* ---- version + release notes (Ali, 22 Dec 2026). New release: bump VERSION and add an entry on top of RELEASES. ---- */
+  var VERSION = "1.3.0";
+  var RELEASES = [
+    ["1.3.0", "2026-12-22", ["Phone menu opens with Markets and Account at the top", "Clip buttons sit under the clip on phones", "Powered by line in the intro; author link in the menu", "Brazil and language packs added to the vote list"],
+                            ["Telefon menüsü Piyasalar ve Hesap ile açılıyor", "Klip butonları telefonda klibin altında", "Açılışta Powered by satırı; menüde yazar bağlantısı", "Oy listesine Brezilya ve dil paketleri eklendi"]],
+    ["1.2.0", "2026-12-22", ["Globe button to switch country", "Side menu: pick countries, reorder, pin, collapse, remove", "Coming next list with anonymous votes", "Language switch on every page"],
+                            ["Ülke değiştirmek için dünya butonu", "Sol menü: ülke seç, sırala, sabitle, daralt, kaldır", "Anonim oylu Yakında eklenecekler listesi", "Her sayfada dil seçici"]],
+    ["1.1.0", "2026-12-21", ["Wind imbalance scorecard", "Great Britain energy news", "Publication calendar on the home page", "News cards open the day's news"],
+                            ["RES dengesizlik karnesi", "Büyük Britanya enerji haberleri", "Ana sayfada yayın takvimi", "Haber kartları o günün haberini açıyor"]],
+    ["1.0.0", "2026-12-21", ["New Power Analytics app: Türkiye and Great Britain daily readings (D-1 scorecard, D+1 outlook) and Türkiye energy news"],
+                            ["Yeni Power Analytics uygulaması: Türkiye ve Büyük Britanya günlük okumaları (G-1 karne, G+1 görünüm) ve Türkiye enerji haberleri"]]];
+  function vVersion() {
+    var tr = S.lang === "tr";
+    var h = topBar() + '<div class="pad top"><h1 style="margin:0;font:700 26px var(--disp);letter-spacing:-.4px">' + (tr ? "Sürüm notları" : "Release notes") + '</h1><div class="k" style="font-size:13px;margin-top:4px">' + (tr ? "Şu anki sürüm" : "Current version") + " v" + VERSION + "</div>";
+    RELEASES.forEach(function (r, i) {
+      var d = new Date(r[1] + "T12:00:00Z").toLocaleDateString(tr ? "tr-TR" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
+      h += '<div class="card" style="margin-top:12px;padding:16px' + (i === 0 ? ";border-color:rgba(79,209,197,.45)" : "") + '"><div class="row between"><div style="font:700 16px var(--disp)">v' + r[0] + '</div><span class="k" style="font-size:12px">' + d + "</span></div><ul style=\"margin:10px 0 0;padding-left:18px;font-size:14px;line-height:1.6\">" +
+        (tr ? r[3] : r[2]).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>";
+    });
+    return h + "</div>";
+  }
   function vAccount() {
     var h = topBar() + '<div class="pad top"><div class="row between"><h1 style="margin:0;font:700 26px var(--disp);letter-spacing:-.4px">' + t("account") + "</h1>" + badge("acc-tier") + "</div>" +
       '<div class="card" style="margin-top:18px;padding:16px"><div class="row between"><div style="font-weight:600">' + t("lang") + '</div><button class="pill" id="lang">' + ('<span data-l="en"' + (S.lang === "en" ? ' style="color:#e6ebf5;font-weight:700"' : '') + '>EN</span> · <span data-l="tr"' + (S.lang === "tr" ? ' style="color:#e6ebf5;font-weight:700"' : '') + '>TR</span>') + "</button></div></div>" +
@@ -895,6 +919,7 @@ nav.tabs > a.home-link{display:none}   /* phone: no logo inside the tab bar (des
     else if (r === "markets") { html = vMarkets(); tab = "markets"; }
     else if (r === "news") { html = vNews(); tab = "news"; }
     else if (r === "account") { html = vAccount(); tab = "account"; }
+    else if (r === "version") html = vVersion();
     else if (r === "today") html = vToday();
     else if (r === "res") html = vRes();
     else if (r === "reg") html = vReg();   /* Regulation Watch page with date nav between issues (22 Dec 2026) */
