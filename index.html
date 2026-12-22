@@ -121,6 +121,7 @@ nav.tabs a[aria-current=page]{color:var(--teal);font-weight:600}
 .drawer .scrim{position:absolute;inset:0;background:rgba(4,8,15,.6);backdrop-filter:blur(2px)}
 .drawer .panel{position:absolute;top:0;bottom:0;left:0;width:min(300px,82vw);background:#0b1220;border-right:1px solid var(--line);padding:max(22px,env(safe-area-inset-top)) 14px 24px;overflow-y:auto;animation:slide .22s ease-out}
 @keyframes slide{from{transform:translateX(-100%)}}
+.side-h{display:flex;align-items:center;justify-content:space-between;margin:14px 8px 2px;font:500 10px ui-monospace,monospace;letter-spacing:1.4px;text-transform:uppercase;color:var(--mute)}.side-b{background:none;border:1px solid var(--line2);color:var(--mute);border-radius:999px;padding:3px 9px;font:500 11px var(--body,inherit);letter-spacing:0;text-transform:none;cursor:pointer}.side-b.on{color:#4fd1c5;border-color:rgba(79,209,197,.5)}.side-tip{margin:4px 8px 6px;font-size:11px;color:var(--mute)}.mk-g{border-radius:12px;transition:background .15s,outline-color .15s}.mk-g.edit{outline:1px dashed var(--line2);outline-offset:-2px;margin:6px 2px;padding-bottom:4px;cursor:grab}.mk-g.drag{opacity:.45}.mk-g.over{outline:2px solid rgba(79,209,197,.7)}.mk-g.edit .mk-h{pointer-events:auto;display:flex;align-items:center;gap:6px}.grip{color:var(--mute);letter-spacing:-2px}.mv{margin-left:auto;display:flex;gap:4px}.mv button{background:none;border:1px solid var(--line2);color:#e6ebf5;border-radius:6px;width:22px;height:22px;cursor:pointer;font-size:12px}.mv button:disabled{opacity:.3;cursor:default}.feat-t{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px}.feat-t th{text-align:left;font:500 11px ui-monospace,monospace;letter-spacing:1px;text-transform:uppercase;color:var(--mute);padding:8px 10px;border-bottom:1px solid var(--line2)}.feat-t td{padding:11px 10px;border-bottom:1px solid var(--line2);vertical-align:middle}.feat-t tr:last-child td{border-bottom:0}.feat-t td b{font-weight:600}.vote{background:rgba(79,209,197,.08);border:1px solid rgba(79,209,197,.45);color:#4fd1c5;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}.vote[disabled]{background:none;border-color:var(--line2);color:var(--mute);cursor:default}.feat-box{margin-top:10px;padding:18px;border-radius:18px;border:1px solid rgba(79,209,197,.35);background:linear-gradient(160deg,rgba(79,209,197,.07),rgba(17,26,46,.5) 45%);box-shadow:0 0 0 1px rgba(79,209,197,.06),0 12px 40px -20px rgba(79,209,197,.35)}
 .tree .mk-h{font:500 11px ui-monospace,monospace;letter-spacing:1.4px;text-transform:uppercase;color:var(--teal);margin:16px 8px 4px;cursor:default;user-select:none;pointer-events:none}
 .tree .grp{font:500 11px ui-monospace,monospace;letter-spacing:1.4px;text-transform:uppercase;color:var(--teal);margin:6px 8px 4px}
 .tree a{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:10px;color:var(--mute);font-size:14px}
@@ -298,7 +299,7 @@ nav.tabs .tree{display:none}
   var $app = document.getElementById("app"), $tabs = document.getElementById("tabs");
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
   var S = { lang: ls("bae-lang") || "en", market: ls("bae-market") || "tr", seg: "d1", dayIdx: 0, frame: "near", tag: "All",
-            pins: (ls("bae-pins") || "tr").split(",").filter(Boolean), feed: null, book: null, err: null };
+            pins: (ls("bae-pins") || "tr,gb").split(",").filter(Boolean), feed: null, book: null, err: null };
   var MCP_HTML = {"en": "<style>#mcp-panel p,#mcp-panel li{font-size:13px;line-height:1.5;color:var(--mute)}#mcp-panel code{font-size:12px;word-break:break-all;color:var(--text)}#mcp-panel ul{padding-left:18px;margin:6px 0}</style><p>Use the full archive of summaries in Claude. Go to Settings → Connectors → Add custom connector and paste this URL:<br><code>https://axi-epias-mcp.onrender.com/pro?code=YOUR_CODE</code></p>\n<p><strong>Privacy:</strong> this URL contains your personal access code. Don't share it.</p>\n<p>Try:</p>\n<ul>\n<li>\"List all TR post2 summaries from the last 30 days and summarise the pattern in net load swings (keep units).\"</li>\n<li>\"Pull every GB post1 summary for November and build a table of date, headline, key number with unit.\"</li>\n<li>\"Search all summaries for 'price cap' and list the dates and what was said.\"</li>\n</ul>", "tr": "<style>#mcp-panel p,#mcp-panel li{font-size:13px;line-height:1.5;color:var(--mute)}#mcp-panel code{font-size:12px;word-break:break-all;color:var(--text)}#mcp-panel ul{padding-left:18px;margin:6px 0}</style><p>Tüm özet arşivini Claude'da kullanın. Ayarlar → Bağlayıcılar → Özel bağlayıcı ekle'ye girip bu adresi yapıştırın:<br><code>https://axi-epias-mcp.onrender.com/pro?code=KODUNUZ</code></p>\n<p><strong>Gizlilik:</strong> Bu adres kişisel erişim kodunuzu içerir. Kimseyle paylaşmayın.</p>\n<p>Örnekler:</p>\n<ul>\n<li>\"Son 30 günün tüm TR post2 özetlerini listele ve net yük salınımlarındaki örüntüyü özetle (birimleri koru).\"</li>\n<li>\"Kasım ayının tüm GB post1 özetlerini çek; tarih, başlık ve birimiyle ana rakamdan oluşan bir tablo yap.\"</li>\n<li>\"Tüm özetlerde 'price cap' ara; tarihleri ve ne söylendiğini listele.\"</li>\n</ul>"};
   var MARKETS = { tr: { code: "TR", en: "Türkiye", tr: "Türkiye", region: "Europe", src: "EPİAŞ" },
                   gb: { code: "GB", en: "Great Britain", tr: "Büyük Britanya", region: "Europe", src: "Elexon · NESO" } };
@@ -308,10 +309,10 @@ nav.tabs .tree{display:none}
   var L = {
     en: { today: "Today", markets: "Markets", news: "News", account: "Account", y: "D-1 · Yesterday", tm: "D+1 · Tomorrow", pub: "Publication day",
       read: "Read →", none: "No post for this on this day.", back: "Back", method: "Method", li: "View the post on LinkedIn", disc: "Descriptive analysis of published data. Not trading advice.",
-      mk_sub: "Pick the market Today shows. Pinned ones stay on top.", search: "Search a country or market", pinned: "Pinned", more: "New markets are added one at a time as their open data is connected.",
+      mk_sub: "Pick the market Today shows. Star a country to show it in the side menu.", search: "Search a country or market", pinned: "Pinned", more: "New markets are added one at a time as their open data is connected.",
       el: "Electricity", gas: "Gas", carbon: "Carbon", soon: "soon", live: "Live", news_sub: "one sentence each", near: "Near", mid: "Mid", long: "Long",
       near_s: "to 3 months", mid_s: "3 months–2 years", long_s: "2 years +", all: "All", nonews: "No news with this tag in this time frame.", overlaps: "Overlaps",
-      up: "↑ price pressure", down: "↓ price pressure", flat: "→ neutral", lang: "Language", tier_soon: "New tiers are coming soon.", acc_code: "Access code", 
+      up: "↑ price pressure", down: "↓ price pressure", flat: "→ neutral", lang: "Language", tier_soon: "New tiers are coming soon.", countries: "Countries", side_edit: "Edit", side_pin: "Pin", side_unpin: "Unpin to edit", side_drag: "Drag countries to reorder, then pin.", up: "Move up", dn: "Move down", globe: "Change country", pick_c: "Choose a country", in_menu: "In the menu", show_menu: "Show in the side menu", feat_h: "Coming next", feat_sub: "Vote for what you want first. Votes are anonymous: no name, no email, no cookie.", feat_c: "Feature", feat_w: "What you get", vote: "Vote", voted: "Voted", acc_code: "Access code", 
       about: "Built on open data from EPİAŞ, Elexon, NESO and Open-Meteo.", loading: "Loading today's readings…", fail: "Could not load the readings. Check your connection and pull to refresh.",
       tomorrow: "Tomorrow", latest: "No new post this day. Latest one, published", allnews: "All news →", upd: "Last updated", tz: "Istanbul time",
       dm1tag: "D-1", d1tag: "D+1", daily: "Daily", weekly: "Weekly", monthly: "Monthly", install: "Install as app", res: "Wind imbalance scorecard", res_sub: "One wind plant (RES) a day, picked at random and shown by an anonymous code: how much did forecast errors cost it yesterday, compared with a perfect forecast?", res_none: "No scorecard yet.", res_day: "Day scored (D-1)", res_score: "Score", res_adv: "My suggestion", res_money: "Market value", res_perfect: "Market value · perfect forecast", res_real: "Market value · realised", res_diff: "Difference", res_unit: "Unit imbalance cost", res_share: "Share of day avg PTF", res_gen: "Generation", res_kgup: "Final KGÜP", res_kgup1: "First KGÜP", res_gip: "Estimated intraday (GİP) volume", res_region: "Region", res_out: "Fault/maintenance", res_ia: "Market–plant interaction", res_gipfx: "Intraday effect on imbalance", res_pos: "Over plan (positive)", res_neg: "Under plan (negative)", res_peak: "Highest hourly output, last 28 days", res_ptf: "Day avg PTF", res_rings: "Comparison", res_open: "Vs all wind plants", res_own: "Vs its own class", res_rank: "rank", res_med: "median cost", res_hours: "Hour by hour", res_meth: "Source and method", res_free: "Free", ut: "Under test", gr: "Greece monthly price outlook", sum: "Summary", pf: "Price forecast", grm: "Greece",
@@ -325,10 +326,10 @@ nav.tabs .tree{display:none}
       pin: "Pin", region_eu: "Europe", posts: "posts" },
     tr: { today: "Bugün", markets: "Piyasalar", news: "Haberler", account: "Hesap", y: "G-1 · Dün", tm: "G+1 · Yarın", pub: "Yayın günü",
       read: "Oku →", none: "Bu gün için bu post yok.", back: "Geri", method: "Yöntem", li: "Postu LinkedIn'de aç", disc: "Yayımlanmış verinin betimleyici analizidir. Yatırım tavsiyesi değildir.",
-      mk_sub: "Bugün ekranının göstereceği piyasayı seç. Sabitlenenler üstte kalır.", search: "Ülke veya piyasa ara", pinned: "Sabitlenen", more: "Yeni piyasalar açık verileri bağlandıkça tek tek eklenir.",
+      mk_sub: "Bugün ekranının göstereceği piyasayı seç. Yıldızladığın ülke sol menüde görünür.", search: "Ülke veya piyasa ara", pinned: "Sabitlenen", more: "Yeni piyasalar açık verileri bağlandıkça tek tek eklenir.",
       el: "Elektrik", gas: "Gaz", carbon: "Karbon", soon: "yakında", live: "Canlı", news_sub: "her biri tek cümle", near: "Yakın", mid: "Orta", long: "Uzun",
       near_s: "3 aya kadar", mid_s: "3 ay–2 yıl", long_s: "2 yıl +", all: "Tümü", nonews: "Bu zaman diliminde bu etiketle haber yok.", overlaps: "Kapsadığı dönem",
-      up: "↑ fiyat baskısı", down: "↓ fiyat baskısı", flat: "→ nötr", lang: "Dil", tier_soon: "Yakında yeni katmanlara ulaşabileceksiniz.", acc_code: "Erişim kodu", 
+      up: "↑ fiyat baskısı", down: "↓ fiyat baskısı", flat: "→ nötr", lang: "Dil", tier_soon: "Yakında yeni katmanlara ulaşabileceksiniz.", countries: "Ülkeler", side_edit: "Düzenle", side_pin: "Sabitle", side_unpin: "Düzenlemek için sabitlemeyi kaldır", side_drag: "Ülkeleri sürükleyip sırala, sonra sabitle.", up: "Yukarı taşı", dn: "Aşağı taşı", globe: "Ülke değiştir", pick_c: "Ülke seç", in_menu: "Menüde", show_menu: "Sol menüde göster", feat_h: "Yakında eklenecekler", feat_sub: "Önce hangisini istediğine oy ver. Oylar anonim: isim, e-posta veya çerez yok.", feat_c: "Özellik", feat_w: "Ne sunar", vote: "Oy ver", voted: "Oy verildi", acc_code: "Erişim kodu", 
       about: "EPİAŞ, Elexon, NESO ve Open-Meteo açık verisiyle yapıldı.", loading: "Bugünün okumaları yükleniyor…", fail: "Okumalar yüklenemedi. Bağlantını kontrol et ve yenile.",
       tomorrow: "Yarın", latest: "Bu gün yeni post yok. En son yayımlanan:", allnews: "Tüm haberler →", upd: "Son güncelleme", tz: "İstanbul saati",
       dm1tag: "G-1", d1tag: "G+1", daily: "Günlük", weekly: "Haftalık", monthly: "Aylık", install: "Uygulama olarak yükle", res: "RES dengesizlik karnesi", sum: "Özet", pf: "Fiyat tahmini", grm: "Yunanistan", res_sub: "Her gün rastgele seçilen ve anonim kodla gösterilen bir RES: dün tahmin hataları ona kusursuz tahmine göre ne kadara mal oldu?", res_none: "Henüz karne yok.", res_day: "Değerlendirilen gün (G-1)", res_score: "Puan", res_adv: "Önerim", res_money: "Piyasa değeri", res_perfect: "Piyasa değeri · kusursuz tahmin", res_real: "Piyasa değeri · gerçekleşen", res_diff: "Fark", res_unit: "Birim dengesizlik maliyeti", res_share: "Günlük ort. PTF'ye oranı", res_gen: "Üretim", res_kgup: "Son KGÜP", res_kgup1: "İlk KGÜP", res_gip: "Tahmini GİP hacmi", res_region: "Bölge", res_out: "Arıza/bakım miktarı", res_ia: "Piyasa–santral etkileşimi", res_gipfx: "GİP'in dengesizliğe etkisi", res_pos: "Plan üstü (pozitif)", res_neg: "Plan altı (negatif)", res_peak: "Son 28 günün en yüksek saatlik üretimi", res_ptf: "Günlük ort. PTF", res_rings: "Kıyas", res_open: "Tüm RES'lere göre", res_own: "Kendi sınıfındaki RES'lere göre", res_rank: "sıra", res_med: "medyan maliyet", res_hours: "Saat saat", res_meth: "Kaynak ve yöntem", res_free: "Ücretsiz", ut: "Test aşamasında", gr: "Yunanistan aylık fiyat görünümü",
@@ -473,23 +474,56 @@ nav.tabs .tree{display:none}
 
   // ---- left menu (drawer on phone, sidebar on desktop) ----
   function tree() {
-    var keys = Object.keys(MARKETS).sort(function (a, b) { return (S.pins.indexOf(a) < 0) - (S.pins.indexOf(b) < 0); });
+    var keys = sideKeys(false);
     var cur = location.hash.replace(/^#\/?/, "");
     var h = '<div class="tree">';
-    keys.forEach(function (k) { var m = MARKETS[k], sel = k === S.market && cur === "today";
-      h += '<div class="mk-h">' + esc(m[S.lang]) + "</div>";
+    /* side menu header (Ali, 22 Dec 2026): Edit → drag / arrows → Pin; pinned order is locked until Unpin */
+    h += '<div class="side-h"><span>' + t("countries") + "</span>" + (S.sideLock ? '<button class="side-b on" data-side="unpin" title="' + t("side_unpin") + '" aria-label="' + t("side_unpin") + '">📌</button>' : S.sideEdit ? '<button class="side-b on" data-side="pin">📌 ' + t("side_pin") + "</button>" : '<button class="side-b" data-side="edit">✎ ' + t("side_edit") + "</button>") + "</div>";
+    if (S.sideEdit) h += '<div class="side-tip">' + t("side_drag") + "</div>";
+    keys.forEach(function (k, ki) { var m = MARKETS[k], sel = k === S.market && cur === "today";
+      h += '<div class="mk-g' + (S.sideEdit ? " edit" : "") + '" data-k="' + k + '"' + (S.sideEdit ? ' draggable="true"' : "") + ">";
+      h += '<div class="mk-h">' + (S.sideEdit ? '<span class="grip" aria-hidden="true">⋮⋮</span>' : "") + esc(m[S.lang]) + (S.sideEdit ? '<span class="mv"><button data-mv="' + k + '" data-d="-1" aria-label="' + t("up") + '"' + (ki === 0 ? " disabled" : "") + '>↑</button><button data-mv="' + k + '" data-d="1" aria-label="' + t("dn") + '"' + (ki === keys.length - 1 ? " disabled" : "") + ">↓</button></span>" : "") + "</div>";
       /* Daily / Monthly as dropdowns (Ali, 16 Dec 2026): Daily = Özet + RES card (TR) + Fiyat tahmini (TR); Monthly = Fiyat tahmini (TR) */
       var dl = [[t("sum"), "#/go/" + k + "/d1", sel]];
       if (k === "tr") dl.push([t("res"), "#/res", cur === "res"]);   /* RES card live (Ali, 21 Dec 2026) */
       h += dd(k + "-d", t("daily"), dl);
       h += '<div class="soon" aria-disabled="true">' + t("weekly") + "<span>· " + t("soon") + "</span></div>";
       h += '<div class="soon" aria-disabled="true">' + t("monthly") + "<span>· " + t("soon") + "</span></div>";
+      h += "</div>";
     });
     /* Greece as its own market tab, like GB (Ali, 16 Dec 2026): Daily soon, Monthly > Fiyat tahmini */
     h += '<a href="#" class="inst" data-install>' + ic("install", 16, 'style="margin-right:10px"') + t("install") + "</a>";
     return h + "</div>";
   }
   S.dd = S.dd || {};
+  S.sideOrder = (ls("pa-side-order") || "").split(",").filter(Boolean); S.sideLock = ls("pa-side-lock") === "1"; S.sideEdit = false;
+  function sideKeys(all) {   /* starred countries in the user's order; nothing starred → every live market */
+    var ks = Object.keys(MARKETS), vis = all ? ks : ks.filter(function (k) { return S.pins.indexOf(k) >= 0; });
+    if (!vis.length) vis = ks;
+    function pos(k) { var i = S.sideOrder.indexOf(k); return i < 0 ? 999 + ks.indexOf(k) : i; }
+    return vis.slice().sort(function (a, b) { return pos(a) - pos(b); });
+  }
+  function sideMove(k, to) {   /* to = index in the visible list */
+    var ks = sideKeys(false), from = ks.indexOf(k); if (from < 0 || to < 0 || to >= ks.length || from === to) return;
+    ks.splice(from, 1); ks.splice(to, 0, k);
+    var rest = sideKeys(true).filter(function (x) { return ks.indexOf(x) < 0; });
+    S.sideOrder = ks.concat(rest); ls("pa-side-order", S.sideOrder.join(",")); rerenderSide();
+  }
+  function rerenderSide() { render(); var d = document.querySelector(".drawer.open"); if (d) openDrawer(); }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-side]"), mv = e.target.closest && e.target.closest("[data-mv]");
+    if (mv) { e.preventDefault(); var ks = sideKeys(false); sideMove(mv.dataset.mv, ks.indexOf(mv.dataset.mv) + (+mv.dataset.d)); return; }
+    if (!b) return; e.preventDefault(); var a = b.dataset.side;
+    if (a === "edit") S.sideEdit = true;
+    else if (a === "pin") { S.sideEdit = false; S.sideLock = true; ls("pa-side-lock", "1"); if (!S.sideOrder.length) { S.sideOrder = sideKeys(true); ls("pa-side-order", S.sideOrder.join(",")); } }
+    else if (a === "unpin") { S.sideLock = false; S.sideEdit = true; ls("pa-side-lock", null); }
+    rerenderSide();
+  });
+  var dragK = null;
+  document.addEventListener("dragstart", function (e) { var g = e.target.closest && e.target.closest(".mk-g.edit"); if (!g) return; dragK = g.dataset.k; g.classList.add("drag"); try { e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", dragK); } catch (x) {} });
+  document.addEventListener("dragover", function (e) { var g = e.target.closest && e.target.closest(".mk-g.edit"); if (g && dragK) { e.preventDefault(); document.querySelectorAll(".mk-g.over").forEach(function (x) { x.classList.remove("over"); }); if (g.dataset.k !== dragK) g.classList.add("over"); } });
+  document.addEventListener("drop", function (e) { var g = e.target.closest && e.target.closest(".mk-g.edit"); if (!g || !dragK) return; e.preventDefault(); var to = sideKeys(false).indexOf(g.dataset.k); var k = dragK; dragK = null; sideMove(k, to); });
+  document.addEventListener("dragend", function () { dragK = null; document.querySelectorAll(".mk-g.drag,.mk-g.over").forEach(function (x) { x.classList.remove("drag", "over"); }); });
   function dd(id, label, items) {   /* dropdown group; open by default, or whenever one of its pages is current */
     var act = items.some(function (x) { return x[2]; }), open = S.dd[id] === undefined ? true : (S.dd[id] || act);
     var h = '<button class="dd' + (open ? " open" : "") + '" data-dd="' + id + '" aria-expanded="' + open + '">' + label + '<span class="chev"></span></button>';
@@ -561,13 +595,23 @@ nav.tabs .tree{display:none}
     h += '<button class="hm-anim" id="replay" aria-label="' + (tr ? "Animasyonu oynat" : "Play the animation") + '"><span>' + (tr ? "Animasyon" : "Animation") + '</span><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>';
     return h + "</div>";
   }
+  function countryPicker() {   /* globe button on Today (Ali, 22 Dec 2026) */
+    var m = document.createElement("div"); m.className = "modal"; m.setAttribute("role", "dialog"); m.setAttribute("aria-label", t("pick_c"));
+    var rows = sideKeys(true).map(function (k) { var x = MARKETS[k];
+      return '<button class="mrow cp" data-cm="' + k + '" style="width:100%;margin-bottom:8px;text-align:left;cursor:pointer' + (k === S.market ? ";border-color:rgba(79,209,197,.6)" : "") + '"><span class="code" style="width:34px;height:34px;font-size:11px">' + x.code + '</span><span style="flex:1;font-weight:600;margin-left:12px">' + esc(x[S.lang]) + "</span>" + (k === S.market ? '<span class="k" style="color:#4fd1c5">✓</span>' : "") + "</button>"; }).join("");
+    m.innerHTML = '<div class="box" style="max-width:420px"><div style="font-weight:600;margin-bottom:12px">' + t("pick_c") + "</div>" + rows + '<button class="btn ghost" data-cclose style="width:100%;margin-top:6px">' + t("close") + "</button></div>";
+    m.onclick = function (e) { var b = e.target.closest("[data-cm]");
+      if (b) { S.market = b.dataset.cm; ls("bae-market", S.market); S.dayIdx = 0; m.remove(); if (location.hash === "#/today") render(); else location.hash = "#/today"; return; }
+      if (e.target === m || e.target.closest("[data-cclose]")) m.remove(); };
+    document.body.appendChild(m);
+  }
   function vToday() {
     var ds = days(), maxIdx = ds.length - 1;
     if (!paid()) { var n = ds.filter(function (d) { return allowed(d); }).length; maxIdx = Math.min(maxIdx, n); } // free: one step past the window shows the lock
     if (S.goDay && ds.length) { var gi = ds.indexOf(S.goDay); if (gi >= 0) S.dayIdx = gi; S.goDay = null; }   /* home news card opens its own day */
     S.dayIdx = Math.max(0, Math.min(S.dayIdx, Math.max(0, maxIdx))); var day = ds[S.dayIdx];
     var h = '<div class="fx" aria-hidden="true"><div class="orb" style="width:260px;height:260px;left:-80px;top:-40px;background:rgba(79,209,197,.26)"></div><div class="orb" style="width:220px;height:220px;right:-90px;top:140px;background:rgba(122,167,255,.2);animation-delay:-5s"></div></div>';
-    h += '<div class="pad top row between" style="position:relative"><div class="row gap8"><button class="menu-btn" id="menu" aria-label="' + t("openm") + '">' + ic("menu", 20) + "</button>" + LOGO + '<div class="brand">Power <span>Analytics</span></div></div><div class="row gap8">' + badge("tb-tier") + '<button class="pill" id="lang" aria-label="' + t("lang") + '">' + ('<span data-l="en"' + (S.lang === "en" ? ' style="color:#e6ebf5;font-weight:700"' : '') + '>EN</span> · <span data-l="tr"' + (S.lang === "tr" ? ' style="color:#e6ebf5;font-weight:700"' : '') + '>TR</span>') + "</button></div></div>";
+    h += '<div class="pad top row between" style="position:relative"><div class="row gap8"><button class="menu-btn" id="menu" aria-label="' + t("openm") + '">' + ic("menu", 20) + "</button>" + LOGO + '<div class="brand">Power <span>Analytics</span></div></div><div class="row gap8">' + badge("tb-tier") + '<button class="pill" id="globe" aria-label="' + t("globe") + '" title="' + t("globe") + '" style="padding:6px 9px">' + ic("markets", 18, 'style="color:#fff"') + '</button><button class="pill" id="lang" aria-label="' + t("lang") + '">' + ('<span data-l="en"' + (S.lang === "en" ? ' style="color:#e6ebf5;font-weight:700"' : '') + '>EN</span> · <span data-l="tr"' + (S.lang === "tr" ? ' style="color:#e6ebf5;font-weight:700"' : '') + '>TR</span>') + "</button></div></div>";
     if (!S.feed) { h += '<div class="pad" style="margin-top:24px;color:#8d9ab5;font-size:14px">' + (S.err ? t("fail") : t("loading")) + "</div>"; return h; }
     h += '<div class="pad"><div class="today-grid"><div class="tg-a">';
     h += '<div class="row between" style="margin-top:18px"><button class="ibtn" id="prev" aria-label="' + t("prev") + '"' + (S.dayIdx >= maxIdx ? " disabled" : "") + ">" + ic("left", 16) + "</button>" +
@@ -693,19 +737,22 @@ nav.tabs .tree{display:none}
     if (p.post_id) h += '<a class="lbtn" target="_blank" rel="noopener" href="https://www.linkedin.com/feed/update/' + esc(p.post_id) + '/">' + t("li") + ic("ext", 14) + "</a>";
     return h + '<div class="note">' + t("disc") + "</div></div></div></div>";
   }
+  function topBar() {   /* same top row as Today (Ali, 22 Dec 2026: the language pill was missing on Markets) */
+    return '<div class="pad top row between" style="position:relative"><div class="row gap8"><button class="menu-btn" id="menu" aria-label="' + t("openm") + '">' + ic("menu", 20) + "</button>" + LOGO + '<div class="brand">Power <span>Analytics</span></div></div><div class="row gap8">' + badge("tb-tier") + '<button class="pill" id="lang" aria-label="' + t("lang") + '">' + ('<span data-l="en"' + (S.lang === "en" ? ' style="color:#e6ebf5;font-weight:700"' : '') + '>EN</span> · <span data-l="tr"' + (S.lang === "tr" ? ' style="color:#e6ebf5;font-weight:700"' : '') + '>TR</span>') + "</button></div></div>";
+  }
   function vMarkets() {
-    var h = '<div class="pad top mk"><h1 style="margin:0;font:700 26px var(--disp);letter-spacing:-.4px">' + t("markets") + '</h1><div class="k" style="font-size:13px;margin-top:4px">' + t("mk_sub") + "</div>";
-    h += '<label class="sr" for="mq">' + t("search") + '</label><div class="input" style="margin-top:16px">' + ic("search", 18, 'style="color:#8d9ab5"') + '<input id="mq" placeholder="' + t("search") + '" value="' + esc(S.q || "") + '"></div>';
+    var h = topBar() + '<div class="pad top mk"><h1 style="margin:0;font:700 26px var(--disp);letter-spacing:-.4px">' + t("markets") + '</h1><div class="k" style="font-size:13px;margin-top:4px">' + t("mk_sub") + "</div>";
+    /* search box removed for now (Ali, 22 Dec 2026): two markets, nothing to search */
     h += '<div class="tags" style="margin-top:14px"><button aria-pressed="true">' + t("el") + "</button><button disabled>" + t("gas") + " · " + t("soon") + "</button><button disabled>" + t("carbon") + " · " + t("soon") + "</button></div>";
-    var q = (S.q || "").toLowerCase(), keys = Object.keys(MARKETS).filter(function (k) { var m = MARKETS[k]; return !q || (m.en + m.tr + m.code).toLowerCase().indexOf(q) >= 0; });
+    var q = "", keys = Object.keys(MARKETS).filter(function (k) { var m = MARKETS[k]; return !q || (m.en + m.tr + m.code).toLowerCase().indexOf(q) >= 0; });
     function row(k) { var m = MARKETS[k], pin = S.pins.indexOf(k) >= 0, n = (S.feed || []).filter(function (i) { return i.country === k; }).length;
       return '<div class="mrow" style="margin-bottom:8px' + (k === S.market ? ";border-color:rgba(79,209,197,.5)" : "") + '"><button class="sel" data-m="' + k + '"><span class="code" style="width:34px;height:34px;font-size:11px">' + m.code + '</span><span style="flex:1"><span style="display:block;font-size:14px;font-weight:600">' + esc(m[S.lang]) + '</span><span class="k" style="font-size:12px">' + esc(m.src) + " · " + n + " " + t("posts") + '</span></span><span class="live-b">' + t("live") + "</span></button>" +
-        '<button class="ibtn" style="border:0" data-pin="' + k + '" aria-pressed="' + pin + '" aria-label="' + t("pin") + " " + esc(m[S.lang]) + '">' + ic("star", 18, 'style="color:' + (pin ? "#4fd1c5" : "#8d9ab5") + '" fill="' + (pin ? "#4fd1c5" : "none") + '"') + "</button></div>"; }
+        '<button class="ibtn" style="border:0" data-pin="' + k + '" aria-pressed="' + pin + '" aria-label="' + t("show_menu") + ": " + esc(m[S.lang]) + '" title="' + t("show_menu") + '">' + ic("star", 18, 'style="color:' + (pin ? "#4fd1c5" : "#8d9ab5") + '" fill="' + (pin ? "#4fd1c5" : "none") + '"') + "</button></div>"; }
     var pinned = keys.filter(function (k) { return S.pins.indexOf(k) >= 0; }), rest = keys.filter(function (k) { return S.pins.indexOf(k) < 0; });
     var xk = Object.keys(XMARKETS).filter(function (k) { var m = XMARKETS[k]; return !q || (m.en + m.tr + m.code).toLowerCase().indexOf(q) >= 0; });
     function xrow(k) { var m = XMARKETS[k];
       return '<div class="mrow" style="margin-bottom:8px"><a class="sel" href="' + m.href + '" style="flex:1;display:flex;align-items:center;gap:12px;min-height:44px;margin-right:8px;color:inherit;text-decoration:none"><span class="code" style="width:34px;height:34px;font-size:11px">' + m.code + '</span><span style="flex:1"><span style="display:block;font-size:14px;font-weight:600">' + esc(m[S.lang]) + '</span><span class="k" style="font-size:12px">' + esc(m.src) + " · " + t("monthly") + " " + t("pf").toLowerCase() + '</span></span><span class="live-b" style="color:#f6c177;border-color:rgba(246,193,119,.45)">Test</span></a></div>'; }
-    if (pinned.length) h += '<div class="sec" style="color:#4fd1c5">' + t("pinned") + "</div>" + pinned.map(row).join("");
+    if (pinned.length) h += '<div class="sec" style="color:#4fd1c5">' + t("in_menu") + "</div>" + pinned.map(row).join("");
     if (rest.length || xk.length) h += '<div class="sec">' + t("region_eu") + "</div>" + rest.map(row).join("") + xk.map(xrow).join("");
     return h + '<div class="empty" style="margin-top:16px;font-size:12px">' + t("more") + "</div></div>";
   }
@@ -735,6 +782,36 @@ nav.tabs .tree{display:none}
         '<div style="font-size:14px;line-height:1.45;margin-top:6px">' + (x.url ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener" style="color:#e6ebf5">' : "") + esc(x[S.lang] || x.en) + (x.url ? "</a>" : "") + '</div><div class="k" style="margin-top:8px">' + t("overlaps") + " " + esc(per) + "</div></div>"; });
     return h + "</div></div>";
   }
+
+  /* Coming features + anonymous votes (Ali, 22 Dec 2026). A vote is one GoatCounter event (/vote/<id>): no name, no email, no cookie;
+     this browser remembers it in localStorage so it votes once. Counts are read in the GoatCounter dashboard. */
+  var FEATS = [["weekly", "Weekly readings", "A week of the market in one page", "Haftalık okumalar", "Piyasanın haftası tek sayfada"],
+    ["monthly", "Monthly readings", "Month-end scorecard and trends", "Aylık okumalar", "Ay sonu karnesi ve eğilimler"],
+    ["gas", "Gas market", "Daily gas price and supply readings", "Gaz piyasası", "Günlük gaz fiyatı ve arz okumaları"],
+    ["carbon", "Carbon market", "EU carbon price and what moves it", "Karbon piyasası", "AB karbon fiyatı ve onu oynatanlar"],
+    ["defr", "Germany and France", "Daily readings for two more markets", "Almanya ve Fransa", "İki yeni piyasa için günlük okumalar"],
+    ["greece", "Greece", "Daily readings for the Greek market", "Yunanistan", "Yunan piyasası için günlük okumalar"],
+    ["myplant", "My plant scorecard", "Daily imbalance scorecard for plants you pick", "Santralim karnesi", "Seçtiğin santraller için günlük dengesizlik karnesi"],
+    ["archive", "Full archive", "Every reading since the first day", "Tam arşiv", "İlk günden bu yana tüm okumalar"],
+    ["export", "Excel and CSV export", "Download the numbers behind each reading", "Excel ve CSV indirme", "Her okumanın arkasındaki rakamları indir"],
+    ["mcp", "MCP access", "Ask your own AI assistant about every reading", "MCP erişimi", "Kendi yapay zekâ asistanına tüm okumaları sor"],
+    ["alerts", "Alerts", "A message when the day's reading lands", "Uyarılar", "Günün okuması gelince bildirim"],
+    ["bess", "BESS scenarios", "Battery strategy simulation", "BESS senaryoları", "Batarya stratejisi simülasyonu"],
+    ["app", "iOS and Android app", "Power Analytics in the app stores", "iOS ve Android uygulaması", "Power Analytics uygulama mağazalarında"]];
+  function myVotes() { return (ls("pa-votes") || "").split(",").filter(Boolean); }
+  function vote(id) {
+    var v = myVotes(); if (v.indexOf(id) >= 0) return; v.push(id); ls("pa-votes", v.join(","));
+    if (/^\/power-analytics\//.test(location.pathname) && window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "/vote/" + id, title: "vote " + id, event: true });
+  }
+  function featBox() {
+    var tr = S.lang === "tr", mv = myVotes();
+    var h = '<div class="feat-box"><div class="row between"><div style="font:700 17px var(--disp)">' + t("feat_h") + '</div><span class="k" style="font-size:12px">' + mv.length + " / " + FEATS.length + " " + (tr ? "oy" : "votes") + "</span></div>" +
+      '<div class="k" style="font-size:13px;margin-top:4px">' + t("feat_sub") + "</div>" +
+      '<table class="feat-t"><thead><tr><th>' + t("feat_c") + "</th><th>" + t("feat_w") + '</th><th style="text-align:right">' + t("vote") + "</th></tr></thead><tbody>";
+    FEATS.forEach(function (f) { var on = mv.indexOf(f[0]) >= 0;
+      h += "<tr><td><b>" + esc(tr ? f[3] : f[1]) + '</b></td><td class="k">' + esc(tr ? f[4] : f[2]) + '</td><td style="text-align:right"><button class="vote" data-vote="' + f[0] + '"' + (on ? " disabled" : "") + ">" + (on ? "✓ " + t("voted") : t("vote")) + "</button></td></tr>"; });
+    return h + "</tbody></table></div>";
+  }
   function vAccount() {
     var h = '<div class="pad top"><div class="row between"><h1 style="margin:0;font:700 26px var(--disp);letter-spacing:-.4px">' + t("account") + "</h1>" + badge("acc-tier") + "</div>" +
       '<div class="card" style="margin-top:18px;padding:16px"><div class="row between"><div style="font-weight:600">' + t("lang") + '</div><button class="pill" id="lang">' + ('<span data-l="en"' + (S.lang === "en" ? ' style="color:#e6ebf5;font-weight:700"' : '') + '>EN</span> · <span data-l="tr"' + (S.lang === "tr" ? ' style="color:#e6ebf5;font-weight:700"' : '') + '>TR</span>') + "</button></div></div>" +
@@ -745,6 +822,7 @@ nav.tabs .tree{display:none}
     if (S.amsg) h += '<div class="k" id="codemsg" role="status" style="font-size:13px;margin-top:10px;color:' + (S.amsg === t("checking") ? "#8d9ab5" : "#f6ad55") + '">' + esc(S.amsg) + "</div>";
     h += "</div>";
     if (paid()) h += '<div class="card" style="margin-top:10px;padding:16px"><div style="font-weight:600">' + t("mcp") + '</div><div id="mcp-panel">' + MCP_HTML[S.lang === "tr" ? "tr" : "en"] + '</div></div>';
+    h += featBox();   /* coming features + votes */
     return h + '<div class="note" style="margin-top:18px">' + t("about") + "</div></div>";
   }
   // ---- router ----
@@ -778,6 +856,8 @@ nav.tabs .tree{display:none}
   function on(id, f) { var e = document.getElementById(id); if (e) e.onclick = f; }
   function bind() {
     on("menu", openDrawer);
+    on("globe", countryPicker);
+    $app.querySelectorAll("[data-vote]").forEach(function (b) { b.onclick = function () { vote(b.dataset.vote); render(); }; });
     on("lang", function (ev) { var l = ev && ev.target && ev.target.getAttribute && ev.target.getAttribute("data-l"); S.lang = l || (S.lang === "en" ? "tr" : "en"); ls("bae-lang", S.lang); render(); });   /* bold = current language; tapping EN or TR picks it (Ali, 15 Dec 2026) */
     on("prev", function () { S.dayIdx++; render(); });
     (function () {   /* tap the clip to pause / play (Ali, 19 Dec 2026: no chart on the page, so let people stop and read) */
