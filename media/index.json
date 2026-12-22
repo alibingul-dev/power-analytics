@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T11:33:21Z",
+ "updated": "2026-12-22T11:44:55Z",
  "items": [
   {
    "kind": "gb",
@@ -240,6 +240,14 @@
    "src": "media/news-2026-12-22.mp4",
    "poster": "media/news-2026-12-22.jpg",
    "duration_s": 88.9
+  },
+  {
+   "kind": "reg",
+   "label": "TR Regulation Watch",
+   "date": "2026-10-31",
+   "src": "media/reg-2026-10-31.mp4",
+   "poster": "media/reg-2026-10-31.jpg",
+   "duration_s": 163.0
   },
   {
    "kind": "reg",
