@@ -629,7 +629,7 @@ nav.tabs > a.home-link{display:none}   /* phone: no logo inside the tab bar (des
       return '<button class="mrow cp" data-cm="' + k + '" style="width:100%;margin-bottom:8px;text-align:left;cursor:pointer' + (k === S.market ? ";border-color:rgba(79,209,197,.6)" : "") + '"><span class="code" style="width:34px;height:34px;font-size:11px">' + x.code + '</span><span style="flex:1;font-weight:600;margin-left:12px">' + esc(x[S.lang]) + "</span>" + (k === S.market ? '<span class="k" style="color:#4fd1c5">✓</span>' : "") + "</button>"; }).join("");
     m.innerHTML = '<div class="box" style="max-width:420px"><div style="font-weight:600;margin-bottom:12px">' + t("pick_c") + "</div>" + rows + '<button class="btn ghost" data-cclose style="width:100%;margin-top:6px">' + t("close") + "</button></div>";
     m.onclick = function (e) { var b = e.target.closest("[data-cm]");
-      if (b) { S.market = b.dataset.cm; ls("bae-market", S.market); S.dayIdx = 0; m.remove(); if (location.hash === "#/today") render(); else location.hash = "#/today"; return; }
+      if (b) { S.market = b.dataset.cm; ls("bae-market", S.market); S.dayIdx = 0; m.remove(); if (location.hash === "#/today" || location.hash === "#/news") render(); else location.hash = "#/today";   /* News keeps you on News, in the new country */ return; }
       if (e.target === m || e.target.closest("[data-cclose]")) m.remove(); };
     document.body.appendChild(m);
   }
@@ -783,8 +783,8 @@ nav.tabs > a.home-link{display:none}   /* phone: no logo inside the tab bar (des
     if (p.post_id) h += '<a class="lbtn" target="_blank" rel="noopener" href="https://www.linkedin.com/feed/update/' + esc(p.post_id) + '/">' + t("li") + ic("ext", 14) + "</a>";
     return h + '<div class="note">' + t("disc") + "</div></div></div></div>";
   }
-  function topBar() {   /* same top row as Today (Ali, 22 Dec 2026: the language pill was missing on Markets) */
-    return '<div class="pad top row between" style="position:relative"><div class="row gap8"><button class="menu-btn" id="menu" aria-label="' + t("openm") + '">' + ic("menu", 20) + "</button>" + LOGO + '<div class="brand">Power <span>Analytics</span></div></div><div class="row gap8">' + badge("tb-tier") + '<button class="pill" id="lang" aria-label="' + t("lang") + '">' + ('<span data-l="en"' + (S.lang === "en" ? ' style="color:#e6ebf5;font-weight:700"' : '') + '>EN</span> · <span data-l="tr"' + (S.lang === "tr" ? ' style="color:#e6ebf5;font-weight:700"' : '') + '>TR</span>') + "</button></div></div>";
+  function topBar(globe) {   /* same top row as Today (Ali, 22 Dec 2026: the language pill was missing on Markets) */
+    return '<div class="pad top row between" style="position:relative"><div class="row gap8"><button class="menu-btn" id="menu" aria-label="' + t("openm") + '">' + ic("menu", 20) + "</button>" + LOGO + '<div class="brand">Power <span>Analytics</span></div></div><div class="row gap8">' + badge("tb-tier") + (globe ? '<button class="pill" id="globe" aria-label="' + t("globe") + '" title="' + t("globe") + '" style="padding:6px 9px">' + ic("markets", 18, 'style="color:#fff"') + "</button>" : "") + '<button class="pill" id="lang" aria-label="' + t("lang") + '">' + ('<span data-l="en"' + (S.lang === "en" ? ' style="color:#e6ebf5;font-weight:700"' : '') + '>EN</span> · <span data-l="tr"' + (S.lang === "tr" ? ' style="color:#e6ebf5;font-weight:700"' : '') + '>TR</span>') + "</button></div></div>";
   }
   function vMarkets() {
     var h = topBar() + '<div class="pad top mk"><h1 style="margin:0;font:700 26px var(--disp);letter-spacing:-.4px">' + t("markets") + '</h1><div class="k" style="font-size:13px;margin-top:4px">' + t("mk_sub") + "</div>";
@@ -803,7 +803,7 @@ nav.tabs > a.home-link{display:none}   /* phone: no logo inside the tab bar (des
     return h + '<div class="empty" style="margin-top:16px;font-size:12px">' + t("more") + "</div></div>";
   }
   function vNews() {
-    var h = topBar() + '<div class="pad top"><h1 style="margin:0;font:700 26px var(--disp);letter-spacing:-.4px">' + t("news") + '</h1><div class="k" style="font-size:13px;margin-top:4px">' + esc((MARKETS[S.market] || MARKETS.tr)[S.lang]) + " · " + t("news_sub") + "</div>";
+    var h = topBar(true) + '<div class="pad top"><h1 style="margin:0;font:700 26px var(--disp);letter-spacing:-.4px">' + t("news") + '</h1><div class="k" style="font-size:13px;margin-top:4px">' + esc((MARKETS[S.market] || MARKETS.tr)[S.lang]) + " · " + t("news_sub") + "</div>";
     if (!paid()) return h + '<div style="margin-top:20px">' + locked("lockednews") + "</div></div>";
     if (!S.book) return h + '<div class="k" style="margin-top:20px">' + (S.err ? t("fail") : t("loading")) + "</div></div>";
     var now = new Date(), ref = now.getUTCFullYear() * 12 + now.getUTCMonth();
