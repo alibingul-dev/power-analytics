@@ -1,30 +1,9 @@
 {
-  "2026-12-14#gb_post1": {
-    "analysis_date": "2026-12-14",
-    "at": "2026-12-15T11:13:16.716245Z",
-    "kind": "gb_post1",
-    "post_id": "urn:li:share:7538561813487972352",
-    "source": "scheduled"
-  },
-  "2026-12-14#post1": {
-    "analysis_date": "2026-12-14",
-    "at": "2026-12-15T12:16:19.345604Z",
-    "kind": "post1",
-    "post_id": "urn:li:share:7538577678321213440",
-    "source": "scheduled"
-  },
   "2026-12-15#gb_post1": {
     "analysis_date": "2026-12-15",
     "at": "2026-12-16T11:13:14.772813Z",
     "kind": "gb_post1",
     "post_id": "urn:li:share:7538924193225170946",
-    "source": "scheduled"
-  },
-  "2026-12-15#news": {
-    "analysis_date": "2026-12-15",
-    "at": "2026-12-15T06:26:00.138940Z",
-    "kind": "news",
-    "post_id": "urn:li:share:7538489518237040640",
     "source": "scheduled"
   },
   "2026-12-15#post1": {
@@ -41,13 +20,6 @@
     "post_id": "urn:li:share:7539286799257395200",
     "source": "scheduled"
   },
-  "2026-12-16#gb_post2": {
-    "analysis_date": "2026-12-16",
-    "at": "2026-12-15T07:27:59.790172Z",
-    "kind": "gb_post2",
-    "post_id": "urn:li:share:7538505118837702656",
-    "source": "scheduled"
-  },
   "2026-12-16#news": {
     "analysis_date": "2026-12-16",
     "at": "2026-12-16T06:26:04.288245Z",
@@ -60,13 +32,6 @@
     "at": "2026-12-17T12:16:03.740622Z",
     "kind": "post1",
     "post_id": "urn:li:share:7539302389548441600",
-    "source": "scheduled"
-  },
-  "2026-12-16#post2": {
-    "analysis_date": "2026-12-16",
-    "at": "2026-12-15T08:58:59.260879Z",
-    "kind": "post2",
-    "post_id": "urn:li:share:7538528017283768320",
     "source": "scheduled"
   },
   "2026-12-17#gb_post1": {
@@ -256,6 +221,13 @@
     "at": "2026-12-21T08:58:52.363956Z",
     "kind": "post2",
     "post_id": "urn:li:share:7540702316342214656",
+    "source": "scheduled"
+  },
+  "2026-12-23#news": {
+    "analysis_date": "2026-12-23",
+    "at": "2026-12-23T06:25:55.401162Z",
+    "kind": "news",
+    "post_id": "urn:li:share:7541388601176117248",
     "source": "scheduled"
   },
   "2026-12-23#post2": {
