@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T06:28:53Z",
+ "updated": "2026-12-23T08:19:24Z",
  "items": [
   {
    "kind": "gb",
@@ -383,6 +383,14 @@
    "date": "2026-12-23",
    "src": "media/tr-outlook-2026-12-23.mp4",
    "poster": "media/tr-outlook-2026-12-23.jpg",
+   "duration_s": 24.6
+  },
+  {
+   "kind": "tr-outlook",
+   "label": "TR net load outlook",
+   "date": "2026-12-24",
+   "src": "media/tr-outlook-2026-12-24.mp4",
+   "poster": "media/tr-outlook-2026-12-24.jpg",
    "duration_s": 24.6
   }
  ]
