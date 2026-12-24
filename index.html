@@ -1025,6 +1025,7 @@ nav.tabs > a.home-link{display:none}   /* phone: no logo inside the tab bar (des
     if (r.indexOf("go/") === 0) { var g = r.split("/"); if (MARKETS[g[1]]) { S.market = g[1]; ls("bae-market", g[1]); S.seg = g[2] || "d1"; S.dayIdx = 0; S.goDay = g[3] || null; } location.replace("#/today"); return; }
     if (r.indexOf("post/") === 0) html = vPost(decodeURIComponent(r.slice(5)));
     else if (r === "markets") { html = vMarkets(); tab = "markets"; }
+    else if (r === "news" && !paid()) { S.seg = "news"; S.dayIdx = 0; location.replace("#/today"); return; }   /* free visitors (LinkedIn news links) get the latest free news, not the paid archive lock */
     else if (r === "news") { html = vNews(); tab = "news"; }
     else if (r === "account") { html = vAccount(); tab = "account"; }
     else if (r === "version") html = vVersion();
