@@ -202,6 +202,13 @@
     "post_id": "urn:li:share:7540702316342214656",
     "source": "scheduled"
   },
+  "2026-12-23#gb_post1": {
+    "analysis_date": "2026-12-23",
+    "at": "2026-12-24T11:13:01.444296Z",
+    "kind": "gb_post1",
+    "post_id": "urn:li:share:7541823240130785280",
+    "source": "scheduled"
+  },
   "2026-12-23#news": {
     "analysis_date": "2026-12-23",
     "at": "2026-12-23T06:25:55.401162Z",
