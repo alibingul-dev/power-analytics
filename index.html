@@ -767,14 +767,17 @@ nav.tabs > a.home-link{display:none}   /* phone: no logo inside the tab bar (des
     return S.dpf;
   }
   function dpfChart(r, tr) {
-    var Wd = 460, Hd = 260, L = 46, Rr = 8, T0 = 16, B = 30, a = r.actual, f = r.fc, d1 = r.naive_d1, bd = r.band || {};
+    var Wd = 460, Hd = 260, L = 46, Rr = 8, T0 = 28, B = 30, a = r.actual, f = r.fc, d1 = r.naive_d1, bd = r.band || {};
     var all = f.concat(a || [], d1 || [], bd.lo || [], bd.hi || []).filter(function (v) { return v != null; });
     var lo = Math.min.apply(null, all), hi = Math.max.apply(null, all), pad = (hi - lo) * 0.08 + 1; lo -= pad; hi += pad;
+    var st = [100, 200, 500, 1000, 2000].filter(function (q) { return (hi - lo) / q <= 6; })[0] || 5000; lo = Math.floor(lo / st) * st; hi = Math.ceil(hi / st) * st;   /* round axis values (Ali, 25 Dec 2026) */
+    if (lo < 0 && Math.min.apply(null, all) >= 0) lo = 0;
+    var pd = new Date(Date.parse(r.date + "T00:00:00Z") - 864e5).toISOString().slice(0, 10);
     var X = function (i) { return L + i * (Wd - L - Rr) / 23; }, Y = function (v) { return T0 + (hi - v) / (hi - lo) * (Hd - T0 - B); };
     var line = function (arr) { return arr.map(function (v, i) { return (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1); }).join(" "); };
     var g = '<svg viewBox="0 0 ' + Wd + " " + Hd + '" style="width:100%;height:auto;display:block" role="img" aria-label="' + (tr ? "Saatlik tahmin ve gerçekleşen fiyat" : "Hourly forecast and actual price") + '">';
-    for (var k = 0; k <= 4; k++) { var v = lo + (hi - lo) * k / 4; g += '<line x1="' + L + '" x2="' + (Wd - Rr) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#1c2733"/><text x="' + (L - 6) + '" y="' + (Y(v) + 4) + '" fill="#7f8b99" font-size="11" text-anchor="end">' + nf(v) + "</text>"; }
-    g += '<text transform="translate(11 ' + ((T0 + Hd - B) / 2) + ') rotate(-90)" fill="#7f8b99" font-size="10" text-anchor="middle">TL/MWh</text>';
+    for (var v = lo; v <= hi + 1; v += st) { g += '<line x1="' + L + '" x2="' + (Wd - Rr) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#1c2733"/><text x="' + (L - 6) + '" y="' + (Y(v) + 4) + '" fill="#7f8b99" font-size="11" text-anchor="end">' + nf(v) + "</text>"; }
+    g += '<text x="2" y="12" fill="#7f8b99" font-size="10">TL/MWh</text>';
     for (var h = 0; h < 24; h += 3) g += '<text x="' + X(h) + '" y="' + (Hd - 12) + '" fill="#7f8b99" font-size="11" text-anchor="middle">' + (h < 10 ? "0" : "") + h + ":00</text>";
     if (bd.lo && bd.hi) g += '<path d="' + line(bd.hi) + " " + bd.lo.slice().reverse().map(function (v, i) { return "L" + X(23 - i).toFixed(1) + " " + Y(v).toFixed(1); }).join(" ") + ' Z" fill="rgba(56,189,248,.12)" stroke="none"/>';
     if (d1) g += '<path d="' + line(d1) + '" fill="none" stroke="#7f8b99" stroke-width="1.4" stroke-dasharray="4 4"/>';
@@ -782,7 +785,7 @@ nav.tabs > a.home-link{display:none}   /* phone: no logo inside the tab bar (des
     if (a) g += '<path d="' + line(a) + '" fill="none" stroke="#f2f5f8" stroke-width="2.4"/>';
     g += "</svg>";
     var lg = function (c, t, dash) { return '<span style="display:inline-flex;align-items:center;gap:6px;margin-right:14px"><i style="display:inline-block;width:18px;height:0;border-top:' + (dash ? "2px dashed " : "3px solid ") + c + '"></i>' + t + "</span>"; };
-    return '<div class="k" style="margin:10px 0 6px;font-size:12px">' + (a ? lg("#f2f5f8", tr ? "Gerçekleşen" : "Actual") : "") + lg("#38bdf8", tr ? "Tahmin" : "Forecast") + (d1 ? lg("#7f8b99", tr ? "Dün" : "Yesterday", 1) : "") +
+    return '<div class="k" style="margin:10px 0 6px;font-size:12px">' + (a ? lg("#f2f5f8", tr ? "Gerçekleşen" : "Actual") : "") + lg("#38bdf8", tr ? "Tahmin" : "Forecast") + (d1 ? lg("#7f8b99", fmtDay(pd) + (tr ? ", gerçekleşen" : ", actual"), 1) : "") +
       (bd.lo ? '<span style="display:inline-flex;align-items:center;gap:6px"><i style="display:inline-block;width:14px;height:10px;background:rgba(56,189,248,.25)"></i>' + (tr ? "Bant (%80)" : "Band (80%)") + "</span>" : "") + "</div>" + g;
   }
   function vDpf() {
@@ -815,8 +818,8 @@ nav.tabs > a.home-link{display:none}   /* phone: no logo inside the tab bar (des
       tile(tr ? "Tahmin ortalaması" : "Forecast average", nf(fa), tr ? "24 saatin ortalaması" : "average of 24 hours", "#38bdf8") +
       (aa != null ? tile(tr ? "Gerçekleşen ortalama" : "Actual average", nf(aa), tr ? "24 saatin ortalaması" : "average of 24 hours") +
         tile(tr ? "Ortalama fark" : "Average gap", sgn(df), tr ? "tahmin ort. − gerçekleşen ort.; + ise tahmin yüksek" : "forecast avg − actual avg; + means forecast high", Math.abs(df) > 150 ? "#e0483e" : "var(--text)") +
-        tile(tr ? "Ortalama mutlak sapma" : "Average absolute miss", nf(r.mae), (tr ? "saat başına, işaretsiz · dünü kopyalamak: " : "per hour, unsigned · copying yesterday: ") + nf(r.mae_d1) + " TL/MWh", r.mae < r.mae_d1 ? "#22c27a" : "#e0483e") +
-        (r.wape != null ? '<div class="rk-tile"><div class="rk-l">' + (tr ? "Günün WAPE'si" : "Day's WAPE") + '</div><div class="rk-v" style="color:' + (r.wape < r.wape_d1 ? "#22c27a" : "#e0483e") + '">' + (tr ? '<span class="rk-u" style="margin:0 2px 0 0">%</span>' + nf(r.wape, 1) : nf(r.wape, 1) + '<span class="rk-u">%</span>') + '</div><div class="rk-s">' + (tr ? "eşleşme miktarı ağırlıklı · dünü kopyalamak: %" + nf(r.wape_d1, 1) : "volume-weighted · copying yesterday: " + nf(r.wape_d1, 1) + "%") + "</div></div>" : "") : "") + "</div>";
+        tile(tr ? "Ortalama mutlak sapma" : "Average absolute miss", nf(r.mae), (tr ? "saat başına, işaretsiz · bir önceki günü kopyalamak: " : "per hour, unsigned · copying the previous day: ") + nf(r.mae_d1) + " TL/MWh", r.mae < r.mae_d1 ? "#22c27a" : "#e0483e") +
+        (r.wape != null ? '<div class="rk-tile"><div class="rk-l">' + (tr ? "Günün WAPE'si" : "Day's WAPE") + '</div><div class="rk-v" style="color:' + (r.wape < r.wape_d1 ? "#22c27a" : "#e0483e") + '">' + (tr ? '<span class="rk-u" style="margin:0 2px 0 0">%</span>' + nf(r.wape, 1) : nf(r.wape, 1) + '<span class="rk-u">%</span>') + '</div><div class="rk-s">' + (tr ? "eşleşme miktarı ağırlıklı · bir önceki günü kopyalamak: %" + nf(r.wape_d1, 1) : "volume-weighted · copying the previous day: " + nf(r.wape_d1, 1) + "%") + "</div></div>" : "") : "") + "</div>";
 
     h += '<div class="meth" style="margin-top:12px">' + dpfChart(r, tr) + "</div>";
     /* daily text by the writer / reader / editor agents (Ali, 24 Dec 2026): pa-media/dpf/txt-<day>.json, written after the 12:30 gate; no file, no box */
