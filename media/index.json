@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T08:20:09Z",
+ "updated": "2026-12-26T09:21:34Z",
  "items": [
   {
    "kind": "gb",
@@ -383,6 +383,14 @@
    "date": "2026-12-24",
    "src": "media/tr-2026-12-24.mp4",
    "poster": "media/tr-2026-12-24.jpg",
+   "duration_s": 42.9
+  },
+  {
+   "kind": "tr",
+   "label": "TR day-end scorecard",
+   "date": "2026-12-25",
+   "src": "media/tr-2026-12-25.mp4",
+   "poster": "media/tr-2026-12-25.jpg",
    "duration_s": 42.9
   },
   {
