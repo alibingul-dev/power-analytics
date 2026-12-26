@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T10:12:12Z",
+ "updated": "2026-12-26T07:18:04Z",
  "items": [
   {
    "kind": "gb",
@@ -88,14 +88,6 @@
    "src": "media/gb-2026-12-24.mp4",
    "poster": "media/gb-2026-12-24.jpg",
    "duration_s": 36.6
-  },
-  {
-   "kind": "news",
-   "label": "TR energy news",
-   "date": "2026-11-25",
-   "src": "media/news-2026-11-25.mp4",
-   "poster": "media/news-2026-11-25.jpg",
-   "duration_s": 72.2
   },
   {
    "kind": "news",
@@ -271,6 +263,14 @@
    "date": "2026-12-25",
    "src": "media/news-2026-12-25.mp4",
    "poster": "media/news-2026-12-25.jpg",
+   "duration_s": 100.5
+  },
+  {
+   "kind": "news",
+   "label": "TR energy news",
+   "date": "2026-12-26",
+   "src": "media/news-2026-12-26.mp4",
+   "poster": "media/news-2026-12-26.jpg",
    "duration_s": 100.5
   },
   {
