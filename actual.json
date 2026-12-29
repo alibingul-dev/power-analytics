@@ -1,36 +1,5 @@
 {
   "days": {
-    "2026-12-21": {
-      "checked_at": "2026-12-23T09:18:05Z",
-      "checks": [
-        {
-          "claim": "Price low lands in the low block",
-          "detail": "05:00, 310 TL/MWh",
-          "held": true
-        },
-        {
-          "claim": "Cheapest four consecutive hours start in the low block",
-          "detail": "02:00-05:59, 400 TL/MWh average",
-          "held": true
-        },
-        {
-          "claim": "Price high lands in the top block",
-          "detail": "17:00, 4,500 TL/MWh",
-          "held": true
-        },
-        {
-          "claim": "Most expensive four consecutive hours start in the top block",
-          "detail": "16:00-19:59, 4,091 TL/MWh average",
-          "held": true
-        }
-      ],
-      "date": "2026-12-21",
-      "held": 4,
-      "low_block": "02:00-06:59",
-      "of": 4,
-      "spread_tl_mwh": 3691,
-      "top_block": "16:00-20:59"
-    },
     "2026-12-22": {
       "checked_at": "2026-12-24T09:18:45Z",
       "checks": [
@@ -176,12 +145,43 @@
       "of": 2,
       "spread_tl_mwh": 2384,
       "top_block": null
+    },
+    "2026-12-28": {
+      "checked_at": "2026-12-29T09:18:52Z",
+      "checks": [
+        {
+          "claim": "Price low lands in the low block",
+          "detail": "03:00, 900 TL/MWh",
+          "held": true
+        },
+        {
+          "claim": "Cheapest four consecutive hours start in the low block",
+          "detail": "02:00-05:59, 1,273 TL/MWh average",
+          "held": true
+        },
+        {
+          "claim": "Price high lands in the top block",
+          "detail": "14:00, 4,500 TL/MWh",
+          "held": false
+        },
+        {
+          "claim": "Most expensive four consecutive hours start in the top block",
+          "detail": "16:00-19:59, 4,500 TL/MWh average",
+          "held": true
+        }
+      ],
+      "date": "2026-12-28",
+      "held": 3,
+      "low_block": "00:00-06:59",
+      "of": 4,
+      "spread_tl_mwh": 3227,
+      "top_block": "16:00-22:59"
     }
   },
   "summary": {
-    "claims_held": 250,
-    "claims_total": 342,
-    "days_checked": 109,
-    "updated": "2026-12-28T09:18:53Z"
+    "claims_held": 253,
+    "claims_total": 346,
+    "days_checked": 110,
+    "updated": "2026-12-29T09:18:52Z"
   }
 }
