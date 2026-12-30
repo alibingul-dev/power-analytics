@@ -1,10 +1,10 @@
 {
- "date": "2026-12-29",
- "published": "2026-12-29T15:30:00+03:00",
- "usd_try": 51.6761,
- "eur_try": 55.1496,
+ "date": "2026-12-30",
+ "published": "2026-12-30T15:30:00+03:00",
+ "usd_try": 51.701,
+ "eur_try": 54.8758,
  "source": "TCMB",
  "kind": "döviz satış (gösterge)",
  "source_url": "https://www.tcmb.gov.tr/kurlar/today.xml",
- "fetched": "2026-12-29T20:29:47Z"
+ "fetched": "2026-12-30T19:55:52Z"
 }
