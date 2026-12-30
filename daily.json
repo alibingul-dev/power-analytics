@@ -1,103 +1,103 @@
 {
-  "constraint_mwh": "2,685",
+  "constraint_mwh": "1,098",
   "d1": {
-    "avg": 70.9,
-    "date": "2026-12-27",
-    "min": 157.2,
-    "spread": 26.4,
-    "wind": -58.2
+    "avg": 0.7,
+    "date": "2026-12-28",
+    "min": 160.5,
+    "spread": -40.1,
+    "wind": -60.9
   },
   "d8": {
-    "avg": 54.0,
-    "date": "2026-12-21",
-    "min": 190.3,
-    "spread": -14.1,
-    "wind": -47.8
+    "avg": 27.3,
+    "date": "2026-12-22",
+    "min": 37.9,
+    "spread": -13.4,
+    "wind": -82.2
   },
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "figures": [
     {
       "k": "Daily average",
       "n": "TL/MWh",
-      "v": "3,326"
+      "v": "3,348"
     },
     {
       "k": "Floor",
-      "n": "TL/MWh at 03:00",
-      "v": "900"
+      "n": "TL/MWh at 04:00",
+      "v": "2,344"
     },
     {
       "k": "Ceiling",
-      "n": "TL/MWh at 14:00",
+      "n": "TL/MWh at 09:00",
       "v": "4,500"
     },
     {
       "k": "Balancing cost",
       "n": "TL net",
-      "v": "6.7M"
+      "v": "4.4M"
     }
   ],
-  "fossil_pct": 48.2,
+  "fossil_pct": 51.7,
   "mix": [
     {
       "c": "b1",
       "k": "Hydro",
-      "v": 34.3
+      "v": 36.3
     },
     {
       "c": "b3",
       "k": "Solar",
-      "v": 2.8
+      "v": 3.2
     },
     {
       "c": "b2",
       "k": "Wind",
-      "v": 9.5
+      "v": 3.7
     },
     {
       "c": "b4",
       "k": "Natural gas",
-      "v": 17.8
+      "v": 18.2
     },
     {
       "c": "muted",
       "k": "Other fossil",
-      "v": 30.4
+      "v": 33.5
     }
   ],
-  "peak_demand_hour": 17,
-  "peak_demand_mwh": "51,315",
-  "renewable_pct": 51.8,
-  "solar_licensed_pct": 0.5,
-  "solar_rooftop_pct": 2.3,
+  "peak_demand_hour": 11,
+  "peak_demand_mwh": "50,636",
+  "renewable_pct": 48.3,
+  "solar_licensed_pct": 0.6,
+  "solar_rooftop_pct": 2.6,
   "source": "EPIAS Transparency Platform",
-  "updated": "2026-12-29T09:18:06Z",
+  "updated": "2026-12-30T09:18:24Z",
   "worst_hours": [
     {
-      "cost": 2290,
-      "dir": "down",
-      "hour": "06:00",
-      "mcp": 2000,
-      "mwh": 1274,
-      "smp": 1
+      "cost": 1347,
+      "dir": "up",
+      "hour": "14:00",
+      "mcp": 2925,
+      "mwh": 1059,
+      "smp": 4197
     },
     {
-      "cost": 1144,
-      "dir": "down",
-      "hour": "07:00",
-      "mcp": 2700,
-      "mwh": 840,
-      "smp": 1000
+      "cost": 1231,
+      "dir": "up",
+      "hour": "12:00",
+      "mcp": 3034,
+      "mwh": 1166,
+      "smp": 4090
     },
     {
-      "cost": 1054,
-      "dir": "down",
-      "hour": "21:00",
-      "mcp": 3924,
-      "mwh": 771,
-      "smp": 2557
+      "cost": 805,
+      "dir": "up",
+      "hour": "13:00",
+      "mcp": 3050,
+      "mwh": 879,
+      "smp": 3965
     }
   ],
-  "yal_mwh": "9,944",
-  "yat_mwh": "6,372"
+  "yal_mwh": "7,468",
+  "yat_mwh": "1,980"
 }
