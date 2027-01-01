@@ -89,5 +89,12 @@
     "kind": "news",
     "post_id": "urn:li:share:7543925351626960896",
     "source": "scheduled"
+  },
+  "2027-01-02#post2": {
+    "analysis_date": "2027-01-02",
+    "at": "2027-01-01T08:59:18.283053Z",
+    "kind": "post2",
+    "post_id": "urn:li:share:7544688692142141440",
+    "source": "scheduled"
   }
 }
