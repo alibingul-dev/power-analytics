@@ -1,63 +1,63 @@
 {
-  "date": "2027-01-02",
+  "date": "2027-01-03",
   "figures": [
     {
       "k": "Trough",
       "n": "MWh at 10:00",
-      "v": "18,581"
+      "v": "12,390"
     },
     {
       "k": "Peak",
       "n": "MWh at 18:00",
-      "v": "31,743"
+      "v": "28,549"
     },
     {
       "k": "Swing",
-      "n": "MWh, 21.0% below the 30-day median",
-      "v": "13,163"
+      "n": "MWh, 2.8% below the 30-day median",
+      "v": "16,159"
     },
     {
       "k": "Ramp",
       "n": "MWh per hour, 10:00 to 18:00",
-      "v": "1,645"
+      "v": "2,020"
     }
   ],
   "loadPlanPeakHour": 18,
-  "loadPlanPeakMwh": 41626,
+  "loadPlanPeakMwh": 39888,
   "lowBlock": [
     0,
-    16
+    17
   ],
   "netLoad": [
-    25303,
-    23448,
-    21481,
-    20251,
-    19583,
-    19352,
-    19590,
-    20100,
-    20130,
-    19294,
-    18581,
-    19211,
-    19898,
-    20995,
-    22078,
-    24447,
-    27378,
-    30231,
-    31743,
-    31279,
-    30361,
-    29173,
-    27473,
-    25502
+    24161,
+    22028,
+    20292,
+    19007,
+    18252,
+    17513,
+    17290,
+    16701,
+    15205,
+    13058,
+    12390,
+    12795,
+    13471,
+    14362,
+    15817,
+    19125,
+    23354,
+    26925,
+    28549,
+    28291,
+    27668,
+    26677,
+    25228,
+    23364
   ],
-  "note": "bottom band 00:00-16:59; wind forecast 229,780 MWh. Swing ranks 28 of 30 in the lookback.",
+  "note": "bottom band 00:00-17:59; wind forecast 261,099 MWh. Swing ranks 18 of 30 in the lookback.",
   "source": "EPIAS Transparency Platform",
   "topBlock": null,
-  "updated": "2027-01-01T08:17:21Z",
-  "windPeakHour": 23,
-  "windTroughHour": 13
+  "updated": "2027-01-02T08:17:03Z",
+  "windPeakHour": 9,
+  "windTroughHour": 0
 }
